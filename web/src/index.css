@@ -1,0 +1,315 @@
+/* The look of the status page and the sign-up room: a desktop computer from about 1997.
+   Grey bevelled windows on a slate desktop, teal title bars, red LED numbers, pixel pictures and a pixel cursor.
+   Red is kept for what matters: something needs Drew, something is broken, an interview is coming.
+   The colour names are the ones shadcn/ui components ask for, so changing one here changes it everywhere.
+
+   How this file is laid out:
+     1. Colours and fonts
+     2. The desktop, windows and group boxes
+     3. The monitor glass (the CRT filter), then small parts: LED numbers, lamps, sunken wells, the crew strip, the panel at the bottom
+     4. The ready-made controls (buttons, inputs, slider, drawers, dialogs), restyled by their data-slot names
+     5. The money helper (purse.js), repainted to match
+   Parts 4 and 5 are written outside Tailwind's layers on purpose, so they win over the classes on the controls. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/vt323/latin-400.css";
+
+/* ---------- 1. Colours and fonts ---------- */
+:root {
+  color-scheme: light;
+  --radius: 0px;
+  --grey: #b9b6ab; --hi: #fff; --lo: #7d7d78; --dk: #1b1b1b; --desk: #454a68; --bar: #1f5f59; --bar2: #2f8078; --idle: #5d6278;
+  --background: var(--grey); --foreground: #111;
+  --card: var(--grey); --card-foreground: #111; --popover: var(--grey); --popover-foreground: #111;
+  --primary: #1f5f59; --primary-foreground: #fff; --secondary: #a09d92; --secondary-foreground: #111;
+  --muted: #c9c6bb; --muted-foreground: #3b3b38; --accent: #1f5f59; --accent-foreground: #fff;
+  --destructive: #b3201b; --border: #7d7d78; --input: #7d7d78; --ring: #111;
+  --blood: #b3201b; --bad: #a3170f; --gold: #7a5a00; --good: #17692f;
+  /* The money helper (purse.js) draws itself with these two. */
+  --line: #7d7d78; --frame: #1b1b1b;
+  /* Pixel cursors. They are separate picture files because the page's security rule refuses pictures packed into code. */
+  --arrow: url("./assets/cursor-arrow.png") 2 2, default; --hand: url("./assets/cursor-hand.png") 8 2, pointer; --ibeam: url("./assets/cursor-text.png") 7 12, text;
+  /* The two bevels everything is made from: raised (a button, a window) and sunken (a text box, a well). */
+  --up: #fff #1b1b1b #1b1b1b #fff; --down: #7d7d78 #fff #fff #7d7d78;
+}
+@theme inline {
+  /* Helvetica is what Unix desktops and early browsers were set in; each device supplies its own cut of it. */
+  --font-sans: Helvetica, Arial, "Liberation Sans", "Nimbus Sans", sans-serif;
+  --font-title: VT323, "Courier New", monospace;
+  --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --color-destructive: var(--destructive); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+  --color-blood: var(--blood); --color-bad: var(--bad); --color-gold: var(--gold); --color-good: var(--good);
+  --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px; --radius-xl: 0px;
+}
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { cursor: var(--arrow); }
+  body { @apply text-foreground font-sans; font-size: 15px; background: var(--desk) repeating-conic-gradient(#3e4360 0 25%, #4b5070 0 50%) 0 0 / 8px 8px; -webkit-text-size-adjust: 100%; }
+  button:not(:disabled), [role="button"]:not(:disabled), summary, a, label, select { cursor: var(--hand); }
+  input, textarea { cursor: var(--ibeam); }
+  ::selection { background: var(--bar); color: #fff; }
+}
+/* Scrollbars as they were: a wide dithered trough, a raised thumb, and an arrow button at each end. The arrows are drawn
+   with gradients because the page's security rule refuses pictures packed into code. Firefox only takes the colours. */
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: #b9b6ab #8f8c82; } }
+::-webkit-scrollbar { width: 17px; height: 17px; }
+::-webkit-scrollbar-track { background: repeating-conic-gradient(#b9b6ab 0 25%, #dedbd0 0 50%) 0 0 / 2px 2px; }
+::-webkit-scrollbar-thumb, ::-webkit-scrollbar-button:single-button { background-color: #b9b6ab; border: 2px solid; border-color: var(--up); box-shadow: inset -1px -1px var(--lo); }
+::-webkit-scrollbar-button:single-button { display: block; width: 17px; height: 17px; background-repeat: no-repeat; background-size: 4px 4px, 4px 4px; background-position: 2px 4px, 6px 4px; }
+::-webkit-scrollbar-button:single-button:vertical:decrement { background-image: linear-gradient(to top left, #111 50%, transparent 50%), linear-gradient(to top right, #111 50%, transparent 50%); }
+::-webkit-scrollbar-button:single-button:vertical:increment { background-image: linear-gradient(to bottom left, #111 50%, transparent 50%), linear-gradient(to bottom right, #111 50%, transparent 50%); }
+::-webkit-scrollbar-button:single-button:horizontal { display: none; }
+::-webkit-scrollbar-corner { background: #b9b6ab; }
+
+/* ---------- 2. The desktop, windows and group boxes ---------- */
+/* A raised grey box: the body of every window, figure and crew card. */
+@utility panel { position: relative; background: var(--grey); border: 2px solid; border-color: var(--up); box-shadow: inset -1px -1px var(--lo); }
+/* A window: a thick frame in the title colour, a title bar, then a grey body. `win-alert` is the red one. */
+@utility win { --frame: var(--idle); position: relative; display: flex; flex-direction: column; background: var(--frame); border: 2px solid; border-color: var(--up); padding: 4px; box-shadow: 3px 3px 0 rgb(0 0 0 / .35); }
+@utility win-main { --frame: var(--bar2); }
+@utility win-alert { --frame: var(--blood); }
+/* The title sits on a solid chip; the rest of the bar is pinstriped, the grip old window managers gave you to drag by. */
+@utility win-bar { display: flex; align-items: center; gap: 6px; min-height: 30px; margin-bottom: 4px; color: #fff; background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / .28) 3px 4px, rgb(0 0 0 / .25) 4px 5px) 0 5px / 100% calc(100% - 10px) no-repeat; }
+@utility win-title { min-width: 0; margin-right: auto; padding: 3px 10px 3px 8px; font-size: 15px; font-weight: 700; background: var(--frame); overflow-wrap: anywhere; }
+/* The buttons at the end of a title bar. Neighbours sit tight together, as a set. */
+.win-knob + .win-knob { margin-left: -4px; }
+@utility win-knob { display: grid; place-items: center; flex: none; width: 24px; height: 24px; background: var(--grey); color: #111; font-weight: 700; line-height: 1; border: 2px solid; border-color: var(--up); box-shadow: inset -1px -1px var(--lo); }
+@utility win-body { flex: 1; background: var(--grey); }
+/* A sunken white area, for lists and readings. */
+@utility well { background: #fff; border: 2px solid; border-color: var(--down); box-shadow: inset 1px 1px var(--dk); }
+
+/* The glass of the monitor: a sheet over the whole page with very fine scanlines, a faint red-green-blue grille and
+   slightly darker corners. It sits above everything but lets every click through, and it never moves, so it is safe
+   for people who ask for less motion. Kept faint on purpose: text has to stay sharp. */
+body::after { content: ""; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; mix-blend-mode: multiply;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / .11) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 0 0 / .045) 0 1px, rgb(0 255 0 / .045) 1px 2px, rgb(0 0 255 / .045) 2px 3px),
+    radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / .28) 100%); }
+/* Lit things glow a little, the way phosphor does. */
+.led { text-shadow: 0 0 5px rgb(255 106 77 / .65); }
+.win-title { text-shadow: 0 0 4px rgb(255 255 255 / .35); }
+
+/* ---------- 3. Small parts ---------- */
+/* Red LED numbers on black, like a desk calculator. */
+@utility led { display: block; background: #111; color: #ff6a4d; font-family: var(--font-title); line-height: 1; padding: 6px 8px 4px; border: 2px solid; border-color: var(--down); text-align: right; letter-spacing: .04em; }
+/* A track with a striped fill, for every progress bar. */
+@utility track { display: block; overflow: hidden; background: #fff; border: 2px solid; border-color: var(--down); box-shadow: inset 1px 1px var(--dk); }
+@utility fill { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--fill, var(--bar)) 0 9px, #fff 9px 11px); }
+
+/* The crew along the top: ten small portraits. Whoever is working gets a green lamp. */
+.crew-strip { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.crew-strip > button { position: relative; padding: 3px 2px 2px; font-size: 12px; line-height: 1.2; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.crew-strip > button > span:first-child { margin: 0 auto 3px; }
+.crew-strip > button[data-working=true]::after { content: ""; position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; background: #35e04a; border: 1px solid #111; animation: lamp 1.2s steps(2) infinite; }
+@keyframes lamp { 50% { background: #17692f; } }
+@media (max-width: 640px) { .crew-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* The icons that sit on the desktop itself: a column down the left, or a sideways-scrolling row on a phone. */
+/* Every icon gets the same cell: a 32 px picture, then room for two lines of name, so one-line and two-line names
+   keep the same rhythm. On a wide screen they run down the left. Narrower than that there is no spare desktop, so
+   only the extras show, in a row, because the five views are already on the bottom panel. */
+.desk-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+.desk-icons > * { flex: none; width: 88px; height: 76px; display: grid; grid-template-rows: 32px 1fr; justify-items: center; align-items: start; gap: 5px; padding: 5px 2px 0; color: #fff; font-size: 12.5px; line-height: 1.2; text-align: center; text-shadow: 1px 1px #000; border: 1px dotted transparent; }
+.desk-icons > *:hover, .desk-icons > *:focus-visible { background: #1f5f59aa; border-color: #fff; outline: none; }
+.desk-icons > .view { display: none; }
+@media (min-width: 1024px) { .desk-icons { position: absolute; inset: 8px auto 8px 8px; flex-flow: column wrap; align-content: flex-start; gap: 6px 4px; } .desk-icons > .view { display: grid; } }
+@media (max-width: 1023px) { .desk-icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; } .desk-icons > * { width: auto; } }
+
+/* The desktop on a wide screen: it fills everything above the bottom panel, and windows are placed on it by hand. */
+.desktop { position: fixed; inset: 0 0 44px; overflow: hidden; }
+.app-win { position: absolute; min-width: 340px; min-height: 180px; max-width: 100vw; resize: both; overflow: hidden; box-shadow: 5px 5px 0 rgb(0 0 0 / .4); }
+.app-win[hidden] { display: none; }
+.app-win[data-front=false] { box-shadow: 3px 3px 0 rgb(0 0 0 / .3); }
+.app-win[style*="inset"] { resize: none; box-shadow: none; }
+.app-bar { flex: none; cursor: move; user-select: none; touch-action: none; }
+.app-body { flex: 1; min-height: 0; overflow: auto; }
+/* The Programs menu, which opens upward from the bottom panel. */
+.start-menu { position: absolute; left: 3px; bottom: calc(100% + 2px); z-index: 5; display: grid; min-width: 240px; padding: 3px; box-shadow: 4px 4px 0 rgb(0 0 0 / .4); }
+.start-menu > b { padding: 6px 8px; margin-bottom: 3px; background: var(--bar); color: #fff; font-family: var(--font-title); font-size: 20px; font-weight: 400; letter-spacing: .04em; }
+.start-menu > :is(button, a) { display: flex; align-items: center; gap: 8px; padding: 5px 8px; text-align: left; color: #111; }
+.start-menu > :is(button, a):hover, .start-menu > :is(button, a):focus-visible { background: var(--bar); color: #fff; outline: none; }
+/* The desktop's right-click menu borrows the Programs menu's looks, but opens where the pointer is, above every window. */
+.ctx-menu { left: 0; bottom: auto; z-index: 100000; min-width: 360px; }
+.wall-list { display: grid; grid-template-columns: 1fr 1fr; }   /* two columns, so fifteen wallpapers still fit on a short screen */
+.wall-list > button { display: flex; align-items: center; gap: 8px; padding: 4px 8px; text-align: left; color: #111; }
+.wall-list > button:hover, .wall-list > button:focus-visible { background: var(--bar); color: #fff; outline: none; }
+.ctx-menu > small { padding: 2px 8px; color: #55524a; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.ctx-menu > button { padding: 4px 8px; }
+.wall-chip { flex: none; width: 22px; height: 16px; border: 1px solid #000; background-size: auto; }
+/* Wallpapers. All are drawn by the stylesheet (stripes, checks and blobs of colour), because the page may not load
+   pictures from anywhere else. Each rule paints both the real desktop and its little sample square in the menu. */
+html[data-wall=teal] body, .wall-chip[data-wall=teal] { background: #008080; }
+html[data-wall=bricks] body, .wall-chip[data-wall=bricks] { background: #8a3b2c linear-gradient(335deg, #a44a36 23px, transparent 23px) 0 0 / 58px 58px, linear-gradient(155deg, #a44a36 23px, transparent 23px) 4px 35px / 58px 58px, linear-gradient(335deg, #a44a36 23px, transparent 23px) 29px 31px / 58px 58px, linear-gradient(155deg, #a44a36 23px, transparent 23px) 34px 6px / 58px 58px #5e2a20; }
+html[data-wall=grid] body, .wall-chip[data-wall=grid] { background: #12305c linear-gradient(#ffffff26 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #ffffff26 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(#ffffff40 1px, transparent 1px) 0 0 / 120px 120px, linear-gradient(90deg, #ffffff40 1px, transparent 1px) 0 0 / 120px 120px; background-color: #12305c; }
+html[data-wall=clouds] body, .wall-chip[data-wall=clouds] { background: radial-gradient(ellipse 150px 46px at 18% 22%, #fff 0 55%, transparent 100%), radial-gradient(ellipse 110px 40px at 26% 17%, #fff 0 50%, transparent 100%), radial-gradient(ellipse 190px 54px at 68% 36%, #fffffff0 0 50%, transparent 100%), radial-gradient(ellipse 120px 42px at 60% 31%, #fff 0 50%, transparent 100%), radial-gradient(ellipse 160px 44px at 42% 66%, #ffffffd0 0 50%, transparent 100%), radial-gradient(ellipse 130px 40px at 88% 74%, #ffffffe0 0 50%, transparent 100%), linear-gradient(#3f7fd0, #8fc0f0 70%, #cfe6fa); background-attachment: fixed; }
+html[data-wall=dusk] body, .wall-chip[data-wall=dusk] { background: radial-gradient(circle at 72% 62%, #fff6d0 0 7%, #ffe08a 7.2% 9%, transparent 9.3%), linear-gradient(#12082a, #5b1f7a 35%, #c2327f 60%, #ff9a4a 80%, #ffe08a); background-attachment: fixed; }
+html[data-wall=stars] body, .wall-chip[data-wall=stars] { background: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 120px, #cfd8ff, transparent), radial-gradient(1.5px 1.5px at 160px 60px, #ffe9c0, transparent), radial-gradient(1px 1px at 50px 170px, #fff, transparent), radial-gradient(1px 1px at 130px 10px, #9db4ff, transparent), radial-gradient(2px 2px at 190px 150px, #fff, transparent), #05060f; background-size: 220px 200px; }
+/* Dark wallpapers. Each is still drawn by gradients alone, so there are no picture files to load. */
+html[data-wall=neon] body, .wall-chip[data-wall=neon] { background: radial-gradient(circle at 50% 100%, #ffd36b 0 16%, #ff5fa2 16.4% 22%, transparent 22.6%) top / 100% 50% no-repeat, linear-gradient(#07040f 0, #1a0b3a 38%, #c2327f 49.6%, #ff7ad9 50%, transparent 50.4%), repeating-linear-gradient(90deg, #ff4fd8aa 0 1px, transparent 1px 48px), repeating-linear-gradient(#ff4fd8aa 0 1px, transparent 1px 30px), #0b0420; background-attachment: fixed; }   /* a half sun setting on a glowing horizon, over a magenta grid floor */
+html[data-wall=phosphor] body, .wall-chip[data-wall=phosphor] { background: repeating-linear-gradient(#00000000 0 2px, #00000066 2px 4px), radial-gradient(1.5px 5px at 9px 14px, #3dff7a, transparent), radial-gradient(1.5px 5px at 33px 52px, #1fae4d, transparent), radial-gradient(1.5px 5px at 57px 30px, #7dffa8, transparent), radial-gradient(1.5px 5px at 81px 76px, #1fae4d, transparent), radial-gradient(ellipse at 50% 40%, #06260f, #010603 75%); background-size: auto, 96px 96px, 96px 96px, 96px 96px, 96px 96px, cover; background-attachment: fixed; }   /* green terminal glow with falling glyph specks */
+html[data-wall=carbon] body, .wall-chip[data-wall=carbon] { background: linear-gradient(27deg, #151515 5px, transparent 5px) 0 5px / 20px 20px, linear-gradient(207deg, #151515 5px, transparent 5px) 10px 0 / 20px 20px, linear-gradient(27deg, #222 5px, transparent 5px) 0 10px / 20px 20px, linear-gradient(207deg, #222 5px, transparent 5px) 10px 5px / 20px 20px, linear-gradient(90deg, #1b1b1b 10px, transparent 10px) 0 0 / 20px 20px, linear-gradient(#1d1d1d 25%, #1a1a1a 25%, #1a1a1a 50%, transparent 50%, transparent 75%, #242424 75%, #242424) 0 0 / 20px 20px #131313; }   /* woven carbon fibre */
+html[data-wall=aurora] body, .wall-chip[data-wall=aurora] { background: radial-gradient(ellipse 60% 34% at 28% 30%, #2bffb066, transparent 70%), radial-gradient(ellipse 50% 30% at 66% 22%, #7a5cff66, transparent 70%), radial-gradient(ellipse 70% 26% at 52% 46%, #19c8ff40, transparent 70%), radial-gradient(1px 1px at 40px 60px, #fff, transparent) 0 0 / 180px 160px, radial-gradient(1px 1px at 130px 20px, #cfe, transparent) 0 0 / 180px 160px, linear-gradient(#02040c, #07122a 70%, #0a1c2e); background-attachment: fixed; }   /* northern lights over a night sky */
+html[data-wall=ember] body, .wall-chip[data-wall=ember] { background: radial-gradient(ellipse 90% 60% at 50% 108%, #ff5a1f 0, #a11a0c 28%, #3a0707 55%, transparent 78%), repeating-linear-gradient(115deg, #ffffff05 0 2px, transparent 2px 9px), #090304; background-attachment: fixed; }   /* a red glow coming up from below */
+html[data-wall=abyss] body, .wall-chip[data-wall=abyss] { background: repeating-linear-gradient(135deg, #ffffff07 0 1px, transparent 1px 14px), radial-gradient(ellipse at 50% 0, #123a66, #071a33 45%, #02060f 90%); background-attachment: fixed; }   /* deep-sea blue fading to black */
+html[data-wall=circuit] body, .wall-chip[data-wall=circuit] { background: radial-gradient(circle 3px at 20px 20px, #39d98a 0 2px, #0b2a1f 2.5px 3px, transparent 3.2px) 0 0 / 80px 80px, radial-gradient(circle 3px at 60px 60px, #e2b33c 0 2px, #0b2a1f 2.5px 3px, transparent 3.2px) 0 0 / 80px 80px, linear-gradient(90deg, transparent 19px, #17503c 19px 21px, transparent 21px) 0 0 / 80px 80px, linear-gradient(transparent 59px, #17503c 59px 61px, transparent 61px) 0 0 / 80px 80px, linear-gradient(90deg, transparent 39px, #14493600 39px, #144936 40px 41px, transparent 41px) 0 0 / 40px 40px #071a13; }   /* a dark green circuit board with solder pads */
+html[data-wall=cart] body, .wall-chip[data-wall=cart] { background: repeating-linear-gradient(90deg, #d8231c 0 40px, #f6d21c 40px 80px); }
+.wall-chip[data-wall=weave] { background: var(--desk) repeating-conic-gradient(#3e4360 0 25%, #4b5070 0 50%) 0 0 / 8px 8px; }
+.wall-chip:not([data-wall=weave], [data-wall=stars], [data-wall=cart], [data-wall=carbon], [data-wall=circuit]) { background-size: cover; background-attachment: scroll; }
+.start-menu hr { margin: 3px 2px; border: 0; border-top: 1px solid var(--lo); border-bottom: 1px solid var(--hi); }
+.dock-split { width: 2px; margin: 2px 2px; border-left: 1px solid var(--lo); border-right: 1px solid var(--hi); }
+.dock .task { min-width: 0; flex: 0 1 190px; justify-content: flex-start; } .dock .task > span:not([aria-label]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
+/* The panel along the bottom of the screen: the views, pinball, search and the clock. */
+.dock { position: fixed; inset: auto 0 0; z-index: 30; display: flex; align-items: stretch; gap: 4px; padding: 3px 3px calc(3px + env(safe-area-inset-bottom)); background: var(--grey); border-top: 2px solid var(--hi); box-shadow: 0 -1px var(--dk); }
+.dock svg { flex: none; }
+.dock-clock { display: grid; place-items: center; padding: 0 10px; font-size: 14px; white-space: nowrap; border: 1px solid; border-color: var(--down); }
+.key { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 3px; font-size: 11px; font-weight: 700; color: #fff; background: var(--idle); }
+[aria-current=page] .key { background: var(--bar); }
+/* On a phone the panel is only the five views, icon over name. (Written here because .btn would win over Tailwind's own classes.) */
+@media (max-width: 1023px) { .dock a.btn { flex: 1; min-width: 0; flex-direction: column; gap: 2px; min-height: 50px; padding: 4px 2px; font-size: 11px; } }
+
+/* A plain raised button, for the few buttons that aren't the ready-made kind. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 4px 10px; background: var(--grey); color: #111; border: 2px solid; border-color: var(--up); box-shadow: inset -1px -1px var(--lo); }
+.btn:active, .btn[aria-pressed=true], .btn[aria-current=page] { border-color: #1b1b1b #fff #fff #1b1b1b; box-shadow: inset 1px 1px var(--lo); background: #c9c6bb; }
+.btn:focus-visible, .panel:focus-visible { outline: 2px dotted #111; outline-offset: -5px; }
+button.panel:active { border-color: #1b1b1b #fff #fff #1b1b1b; box-shadow: inset 1px 1px var(--lo); }
+svg.px { shape-rendering: crispEdges; display: block; }
+/* The line icons get square ends and hard edges, so they sit with the pixel art instead of looking like a modern app's. */
+svg.lucide { stroke-width: 2.25; stroke-linecap: square; stroke-linejoin: miter; shape-rendering: crispEdges; }
+/* A row you can press turns teal with white text, the way a chosen line in a list box did. */
+.pick:hover, .pick:focus-within { background: var(--bar); color: #fff; }
+.pick:hover :is(p, span, strong, time, svg):not([data-slot=badge], [data-slot=badge] *, .led, .led *, .track, .fill), .pick:focus-within :is(p, span, strong, time, svg):not([data-slot=badge], [data-slot=badge] *, .led, .led *, .track, .fill) { color: #fff; }
+a:visited:not(.btn, [data-slot=button], .desk-icons *) { color: #551a8b; }
+.desk-icons a, .desk-icons a:visited { color: #fff; }
+
+/* ---------- 4. The ready-made controls ---------- */
+*, ::before, ::after { border-radius: 0 !important; }
+[data-slot=button], [data-slot=toggle-group-item], [data-slot=alert-dialog-action], [data-slot=alert-dialog-cancel] { background: var(--grey); color: #111; border: 2px solid; border-color: var(--up); box-shadow: inset -1px -1px var(--lo); font-weight: 400; text-decoration: none; }
+[data-slot=toggle-group-item][data-state=on] { background: var(--bar) !important; color: #fff !important; border-color: #1b1b1b #fff #fff #1b1b1b; }
+[data-slot=button]:active:not(:disabled) { border-color: #1b1b1b #fff #fff #1b1b1b; box-shadow: inset 1px 1px var(--lo); background: #c9c6bb; color: #111; }
+[data-slot=button]:focus-visible, [data-slot=toggle-group-item]:focus-visible { outline: 2px dotted #111; outline-offset: -5px; }
+[data-slot=button][data-variant=default], [data-slot=alert-dialog-action] { font-weight: 700; outline: 1px solid #111; }      /* the button Enter would press */
+[data-slot=button]:disabled { color: var(--lo); text-shadow: 1px 1px #fff; opacity: 1; }
+[data-slot=input], [data-slot=textarea], [data-slot=command-input-wrapper] { background: #fff; color: #111; border: 2px solid; border-color: var(--down); box-shadow: inset 1px 1px var(--dk); }
+[data-slot=input]:focus-visible, [data-slot=textarea]:focus-visible { outline: 2px dotted #111; outline-offset: 2px; }
+[data-slot=input]::placeholder, [data-slot=textarea]::placeholder, [data-slot=command-input]::placeholder { color: #5c5c58; }
+[data-slot=slider-track] { height: 8px; background: #fff; border: 2px solid; border-color: var(--down); box-shadow: inset 1px 1px var(--dk); }
+[data-slot=slider-range] { background: var(--bar); }
+[data-slot=slider-thumb] { width: 16px !important; height: 26px !important; rotate: none; background: var(--grey); border: 2px solid; border-color: var(--up); box-shadow: inset -1px -1px var(--lo); }
+[data-slot=slider-thumb]:focus-visible { outline: 2px dotted #111; outline-offset: 2px; }
+[data-slot=badge] { border: 1px solid #111; }
+[data-slot=skeleton] { background: var(--idle); }
+[data-slot=tooltip-content] { background: #ffffe1; color: #111; border: 1px solid #111; box-shadow: 2px 2px #0006; }
+[data-slot=tooltip-content] svg { display: none; }
+/* The details panel, search and confirm boxes are windows too: frame, title bar, grey body. */
+[data-slot=drawer-overlay], [data-slot=dialog-overlay], [data-slot=alert-dialog-overlay] { background: repeating-conic-gradient(#0009 0 25%, transparent 0 50%) 0 0 / 4px 4px; backdrop-filter: none; }
+[data-slot=drawer-content], [data-slot=dialog-content], [data-slot=alert-dialog-content] { background: var(--grey); border: 2px solid; border-color: var(--up); outline: 4px solid var(--bar2); outline-offset: -6px; padding: 6px; box-shadow: 6px 6px #0007; }
+[data-slot=drawer-header], [data-slot=alert-dialog-header], .win-head { background: var(--bar2); color: #fff; padding: 8px 10px !important; margin-bottom: 4px; }
+[data-slot=drawer-header] [data-slot=drawer-description], [data-slot=alert-dialog-header] [data-slot=alert-dialog-description] { color: #e3f1ee; }
+[data-slot=drawer-title], [data-slot=alert-dialog-title] { color: #fff; }
+[data-slot=drawer-content] > div:first-child:empty, [data-slot=drawer-content] > .bg-muted { display: none; }                 /* the phone drag handle */
+[data-slot=alert-dialog-footer] { padding: 10px; }
+[data-slot=dialog-content] > [data-slot=dialog-close] { top: 10px; right: 10px; opacity: 1; width: 26px; height: 26px; display: grid; place-items: center; background: var(--grey); color: #111; border: 2px solid; border-color: var(--up); }
+[data-slot=command] { background: var(--grey); color: #111; }
+[data-slot=command-item][data-selected=true] { background: var(--bar); color: #fff; }
+[data-slot=command-item][data-selected=true] * { color: #fff; }
+[data-sonner-toast] { background: var(--grey) !important; color: #111 !important; border: 2px solid !important; border-color: var(--up) !important; box-shadow: 4px 4px #0006 !important; font-family: var(--font-sans) !important; }
+[data-sonner-toast] [data-description] { color: #3b3b38 !important; }
+
+/* ---------- 5. The money helper (purse.js) ---------- */
+/* Tally keeps clear of the bottom panel. His big panel becomes a grey window with white wells. */
+body .pz, body .pzchip { font-family: Helvetica, Arial, "Liberation Sans", "Nimbus Sans", sans-serif; }
+body .pz { color: #111; --g: #17692f; --a: #7a5a00; --r: #a3170f; }
+body #pzTab { z-index: 29; bottom: calc(62px + env(safe-area-inset-bottom)); }
+body #pzTab .me { width: 96px; height: 116px; cursor: var(--hand); }
+/* The helper's old round glow became a square frame once corners went square, so it is switched off. */
+body #pzTab .ring, body #pzTab .me { box-shadow: none !important; border: 0; outline: 0; background: none; }
+body #pzTab .me:focus-visible { outline: 2px dotted #fff; }
+body #pzTab .say { background: #ffffe1; border: 1px solid #111; box-shadow: 2px 2px #0006; margin-bottom: 40px; }
+body #pzTab .say::after { background: #ffffe1; border-width: 1px 1px 0 0; right: -8px; }
+body #pzTab .say .acts button, body .pz .btn, body .pz .shut { background: var(--grey); color: #111; border: 2px solid; border-color: var(--up); box-shadow: inset -1px -1px var(--lo); font-weight: 400; }
+body #pzTab .say .acts button:first-child, body .pz .go { background: var(--grey); color: #111; font-weight: 700; outline: 1px solid #111; }
+body #pzBox { background: var(--grey); border: 2px solid; border-color: var(--up); outline: 4px solid var(--bar2); outline-offset: -6px; padding: 18px; box-shadow: -6px 0 #0005; }
+body .pz .big, body .pz h3 { color: #111; } body .pz .sub, body .pz .dim, body .pz label, body .pz .tot span, body .pz .hd, body .pz details { color: #3b3b38; }
+body .pz .for { color: var(--bar); font-weight: 700; } body .pz .fine { color: #111; } body .pz a { color: #1f3f9a; }
+body .pz .set, body .pz .tot div { background: #c9c6bb; border: 2px solid; border-color: var(--down); }
+body .pz .set :is(input, select), body .pz .row input, body .pz .ln input { background: #fff; color: #111; border: 2px solid; border-color: var(--down); box-shadow: inset 1px 1px var(--dk); }
+body .pz .ln input.own { color: #7a5a00; border-color: #7a5a00; }
+body .pz .btn:hover { border-color: var(--up); } body #pzTab .say i { display: block; margin-top: 6px; color: #3b3b38; }
+body .pz .bar { background: #fff; border: 1px solid var(--lo); } body .pz .bar u { background: #111; }
+body .pz button.ct:hover, body .pz button.jb:hover { background: #c9c6bb; } body .pz .ct[aria-current=true] { background: var(--bar); color: #fff; box-shadow: none; } body .pz .ct[aria-current=true] * { color: #fff; }
+body .pz .jb, body .pz .ln, body .pz .sv { border-top-color: var(--lo); } body .pz .grp { border-top-color: #111; } body .pz .sv .x { color: #111; }
+body .pzchip { margin-top: 0; background: #fff; border: 1px solid currentColor; }
+body .pzchip.good { color: #17692f; } body .pzchip.fine { color: #111; } body .pzchip.warn { color: #7a5a00; } body .pzchip.bad { color: #a3170f; }
+body .pz :focus-visible, body .pzchip:focus-visible { outline: 2px dotted #111; outline-offset: 2px; }
+/* On a phone the helper is small and only stands on the Dashboard, so he never covers a list you are reading. */
+@media (max-width: 1023px) { body #pzTab .me { width: 56px; height: 68px; } html:not([data-tab=home]) body #pzTab { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+
+/* ---------- 6. Programs that look like themselves ---------- */
+/* A section inside a program: an etched frame with a heading strip. Not a window. */
+.group-box { position: relative; min-width: 0; background: var(--grey); border: 1px solid var(--lo); box-shadow: 1px 1px 0 #fff, inset 1px 1px 0 #fff; }
+.group-title { margin: 1px; padding: 4px 10px; font-size: 14px; font-weight: 700; background: #a09d92; border-bottom: 1px solid var(--lo); box-shadow: 0 1px 0 #fff; overflow-wrap: anywhere; }
+.group-alert > .group-title { background: var(--blood); color: #fff; }
+.group-body { padding: 12px; } @media (min-width: 640px) { .group-body { padding: 14px 16px; } }
+/* Program windows borrow from Windows 98: a grey frame and a title bar that fades from one colour to another.
+   Each program has its own pair of colours; a window that isn't in front goes grey. */
+.app-win { --frame: var(--grey); --t1: #0a246a; --t2: #5a8ad0; padding: 3px; }
+.app-win .app-bar { background: linear-gradient(90deg, #6f6f6a, #a9a69b); min-height: 28px; margin-bottom: 2px; padding-right: 2px; }
+.app-win[data-front=true] .app-bar { background: linear-gradient(90deg, var(--t1), var(--t2)); }
+.app-win .app-bar .win-title, .app-win .app-bar > svg { background: none; } /* The three buttons sit as on Windows 98: minimise and maximise touching, a small gap, then close. */
+.app-win .app-bar { gap: 0; } .app-win .app-bar > svg { margin-right: 6px; } .app-win .app-bar .win-knob { width: 22px; height: 20px; margin-left: 0; font-size: 13px; padding: 0; } .app-win .app-bar .win-knob:last-child { margin-left: 3px; }
+.app-win[data-skin=jobs] { --t1: #0d4f4a; --t2: #46b0a4; } .app-win[data-skin=crew] { --t1: #4a1a6a; --t2: #b070c8; } .app-win[data-skin=watch] { --t1: #123a1c; --t2: #5aa86a; }
+.app-win[data-skin=activity] { --t1: #101018; --t2: #4a4f78; } .app-win[data-skin=larp] { --t1: #041004; --t2: #2f8f3f; } .app-win[data-skin=pinball] { --t1: #3a1a5e; --t2: #d2603c; } .app-win[data-skin=keygen] { --t1: #07040f; --t2: #c2327f; }
+/* A toolbar under the title bar, and a status line along the bottom split into sunken cells. */
+.app-tools { flex: none; display: flex; align-items: center; gap: 2px; padding: 2px 3px; background: var(--grey); border-bottom: 1px solid var(--lo); box-shadow: 0 1px 0 #fff; margin-bottom: 2px; font-size: 13.5px; }
+.app-tools .tool { padding: 3px 10px; border: 1px solid transparent; } .app-tools .tool:hover { border-color: #fff var(--lo) var(--lo) #fff; } .app-tools .tool:active, .app-tools .tool[aria-pressed=true] { border-color: var(--lo) #fff #fff var(--lo); background: repeating-conic-gradient(#b9b6ab 0 25%, #d6d3c8 0 50%) 0 0 / 2px 2px; font-weight: 700; }
+.app-tools .loc-label { margin: 0 4px 0 10px; color: #3b3b38; } .app-tools .loc { flex: 1; min-width: 0; padding: 2px 6px; font-family: "Courier New", monospace; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-foot { flex: none; display: flex; gap: 2px; margin-top: 2px; font-size: 12.5px; } .app-foot span { padding: 2px 8px; border: 1px solid; border-color: var(--lo) #fff #fff var(--lo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .app-foot span:first-child { flex: 1; }
+/* Job Applications reads like a mail program: lists sit on white paper. */
+[data-skin=jobs] .group-body { background: #fff; border-top: 1px solid var(--lo); }
+/* Employer Watch is a web browser: its page is white, headings are blue and underlined like links of the day. */
+[data-skin=watch].app-body, [data-skin=watch] .app-body { background: #fff; } [data-skin=watch] .group-box { background: #fff; border-color: #c9c6bb; box-shadow: none; }
+/* Plain bold headings, as on a 1997 web page. (They were blue and underlined, which promised a link that was not there.) */
+[data-skin=watch] .group-title { background: none; border: 0; box-shadow: none; color: #111; font-size: 17px; padding-bottom: 0; }
+/* Activity Log is a music player: brushed dark metal, a green readout, orange lettering. */
+[data-skin=activity].app-body, [data-skin=activity] .app-body { background: #20222e linear-gradient(180deg, #2c2f40, #181a24); color: #d6ffd9; }
+[data-skin=activity] .group-box { background: #10121a; border-color: #000; box-shadow: 1px 1px 0 #4a4f70, inset 1px 1px 0 #000; margin-top: 8px; }
+[data-skin=activity] .group-title { background: linear-gradient(180deg, #3a3e58, #1c1e2c); color: #ffb347; border-color: #000; box-shadow: none; font-family: var(--font-title); font-weight: 400; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; }
+[data-skin=activity] .text-muted-foreground { color: #8a93b8; } [data-skin=activity] h3 { background: #2c2f40; color: #8df08d; }
+.deck { display: grid; grid-template-columns: auto minmax(0, 1fr) 150px; gap: 8px; align-items: stretch; padding: 8px; background: linear-gradient(180deg, #3a3e58, #1c1e2c); border: 2px solid; border-color: #6a6f98 #000 #000 #6a6f98; }
+.deck > * { background: #000; border: 1px solid; border-color: #000 #4a4f70 #4a4f70 #000; }
+.deck-lcd { padding: 6px 10px; font-family: var(--font-title); color: #35e04a; text-shadow: 0 0 8px #35e04a; } .deck-lcd b { display: block; font-weight: 400; font-size: 38px; line-height: .9; } .deck-lcd small { font-size: 14px; color: #1f9a30; letter-spacing: .06em; }
+.deck-song { display: flex; align-items: center; overflow: hidden; font-family: var(--font-title); font-size: 22px; color: #35e04a; white-space: nowrap; } .deck-song span { display: inline-block; padding-left: 8px; animation: tape 40s linear infinite; }
+.deck-eq { display: flex; align-items: flex-end; gap: 2px; padding: 5px; height: 62px; } .deck-eq i { flex: 1; background: linear-gradient(#ff5a3c, #ffe27a 35%, #35e04a 70%); }
+@media (max-width: 640px) { .deck { grid-template-columns: auto minmax(0, 1fr); } .deck-eq { display: none; } }
+@media (prefers-reduced-motion: reduce) { .deck-song span { animation: none; } }
+/* Animations still used elsewhere, kept from the first LARP Station screen when its styles were removed. */
+@keyframes tape { to { transform: translateX(-50%); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes alarm { 50% { background: #b3201b; } }
+@keyframes beat { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes dump { to { transform: translateY(-50%); } }
+
+/* ---------- power-on screen (lib/boot.ts): a dark monitor with a power button, then the tube lighting up ---------- */
+.boot { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: #040404; color: #c8c8c8; font-family: var(--font-title); transition: opacity .25s; }
+.boot-out { opacity: 0; pointer-events: none; }
+.boot-off { display: grid; justify-items: center; gap: 16px; text-align: center; font-size: 24px; }
+.boot-off p { margin: 0; animation: boot-blink 1.2s steps(1) infinite; }
+/* The button: a square of beige plastic with the power symbol (a ring with a gap and a stem) drawn by the two pseudo-elements. */
+.boot-power { position: relative; width: 76px; height: 76px; cursor: pointer; background: #c9c4b4; border: 3px solid; border-color: #f4f0e2 #77736a #77736a #f4f0e2; box-shadow: 0 0 0 4px #2a2a2a, 0 6px 0 4px #000; }
+.boot-power::before { content: ""; position: absolute; inset: 18px; border: 4px solid #3c3a36; border-top-color: transparent; border-radius: 50% !important; }   /* the one round thing on the page: the rule above squares everything else */
+.boot-power::after { content: ""; position: absolute; left: 50%; top: 11px; width: 4px; height: 24px; margin-left: -2px; background: #3c3a36; }
+.boot-power:active { transform: translateY(3px); box-shadow: 0 0 0 4px #2a2a2a, 0 3px 0 4px #000; }
+.boot-power:focus-visible { outline: 2px dotted #fff; outline-offset: 9px; }
+.boot-skip { padding: 6px 10px; font: inherit; font-size: 17px; color: #8a8a8a; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.boot-skip:hover, .boot-skip:focus-visible { color: #fff; }
+/* The tube: a white dot stretches into a line, the line opens into the picture, and the glare fades. */
+.boot-tube { position: absolute; inset: 0; overflow: hidden; padding: 22px 26px; background: #000; cursor: pointer; animation: boot-crt .6s cubic-bezier(.2, .8, .3, 1) both; }
+.boot-post { margin: 0; font: inherit; font-size: clamp(17px, 2.3vw, 26px); line-height: 1.15; white-space: pre-wrap; color: #c8c8c8; text-shadow: 0 0 6px #c8c8c880; }
+@keyframes boot-crt { 0% { transform: scale(0, .004); background: #fff; } 30% { transform: scale(1, .004); background: #fff; } 70% { transform: scale(1, 1); background: #9aa; } 100% { transform: scale(1, 1); background: #000; } }
+@keyframes boot-blink { 50% { opacity: .35; } }

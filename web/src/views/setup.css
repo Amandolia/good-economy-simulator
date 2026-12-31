@@ -1,0 +1,79 @@
+/* setup.css: classic 1997 InstallShield / Control Panel Setup Wizard styling.
+   Uses the desktop's own grey bevels, teal/navy header tones, and sunken wells so it blends 100% on theme. */
+.wiz { display: flex; flex-direction: column; height: 100%; background: var(--grey); color: #111; font-size: 13px; }
+.wiz-body { display: grid; grid-template-columns: 186px minmax(0, 1fr); flex: 1; min-height: 0; }
+
+/* Left InstallShield-style teal/navy sidebar */
+.wiz-rail {
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 10px;
+  background: linear-gradient(180deg, #1b4d49 0%, #15283a 100%);
+  color: #f0f4f4; border-right: 2px solid #1b1b1b;
+}
+.wiz-brand { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid rgb(255 255 255 / .22); }
+.wiz-brand b { display: block; font-family: var(--font-title); font-size: 24px; line-height: .95; letter-spacing: .04em; color: #ffe98a; }
+.wiz-brand span { display: block; font-size: 11px; color: #bfe0dc; }
+
+.wiz-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.wiz-steps button {
+  width: 100%; display: flex; align-items: flex-start; gap: 7px; padding: 6px 7px; text-align: left;
+  background: transparent; border: 1px solid transparent; color: #d8e8e6;
+}
+.wiz-steps button:hover { background: rgb(255 255 255 / .1); }
+.wiz-steps button.active { background: #2f8078; border-color: #9de0d8 #102a27 #102a27 #9de0d8; color: #fff; }
+.wiz-steps button b { display: block; font-size: 12px; line-height: 1.2; }
+.wiz-steps button small { display: block; font-size: 11px; opacity: .82; }
+.wiz-rail-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / .18); font-size: 11px; line-height: 1.35; color: #b5d0ce; }
+
+/* Right workspace */
+.wiz-pane { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.wiz-banner { margin: 0; padding: 6px 8px; background: #fffbe0; border: 1px solid #7d7d78; font-size: 12px; }
+.wiz-section { display: flex; flex-direction: column; gap: 10px; }
+.wiz-head h3 { margin: 0 0 2px; font-size: 16px; font-weight: 700; color: #111; }
+.wiz-head p { margin: 0; font-size: 12.5px; color: #3b3b38; }
+
+.wiz-drop { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #fff; }
+.wiz-drop b { display: block; font-size: 13px; margin-bottom: 2px; }
+.wiz-drop p { margin: 0; font-size: 12px; color: #4a4a45; }
+
+.wiz-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.wiz-field > span { font-size: 12px; font-weight: 700; color: #222; }
+.wiz-input, .wiz-textarea { width: 100%; padding: 5px 7px; background: #fff; color: #111; font-size: 13px; border-radius: 0; }
+.wiz-textarea { font-family: "Courier New", monospace; font-size: 12px; line-height: 1.4; resize: vertical; }
+.wiz-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.wiz-checks { display: flex; flex-wrap: wrap; gap: 14px; padding: 4px 0; font-size: 12.5px; font-weight: 600; }
+.wiz-checks label { display: inline-flex; align-items: center; gap: 5px; }
+
+/* AI provider list */
+.wiz-providers { padding: 4px; background: #fff; display: flex; flex-direction: column; gap: 2px; }
+.wiz-prov { display: flex; align-items: center; gap: 8px; padding: 5px 7px; border: 1px solid transparent; }
+.wiz-prov:hover { background: #eeece4; }
+.wiz-prov.selected { background: #1f5f59; color: #fff; border-color: #111; }
+.wiz-prov b { display: block; font-size: 12.5px; }
+.wiz-prov small { display: block; font-size: 11px; opacity: .82; }
+.wiz-secret { padding: 8px 10px; }
+.wiz-cmd { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #fffbe0; font-size: 12px; }
+.wiz-cmd code { flex: 1; font-family: "Courier New", monospace; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Launch checklist */
+.wiz-check-list { list-style: none; margin: 0; padding: 8px 10px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+.wiz-check-list li { display: flex; align-items: flex-start; gap: 8px; }
+.wiz-check-list b { display: block; font-size: 12.5px; }
+.wiz-check-list span { display: block; font-size: 12px; color: #3b3b38; }
+.wiz-launch-box { padding: 10px 12px; font-size: 12.5px; }
+.wiz-launch-box p { margin: 0; }
+
+/* Classic 1997 Wizard footer */
+.wiz-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; background: var(--grey); border-top: 2px solid #7d7d78;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.wiz-progress { font-size: 12px; color: #3b3b38; }
+
+@media (max-width: 720px) {
+  .wiz-body { grid-template-columns: minmax(0, 1fr); }
+  .wiz-rail { border-right: 0; border-bottom: 2px solid #1b1b1b; }
+  .wiz-steps { flex-direction: row; flex-wrap: wrap; }
+  .wiz-rail-foot { display: none; }
+  .wiz-grid-2 { grid-template-columns: minmax(0, 1fr); }
+}

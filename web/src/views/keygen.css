@@ -1,0 +1,363 @@
+/* keygen.exe: authentic late-90s / early-2000s keygen aesthetic (CORE / Razor 1911 / PARADOX / FFF era).
+   A fixed-size dark-metallic chassis: 64-colour dithered anime art in a sunken CRT frame on the left,
+   chrome group logo + tabbed bevelled Keygen / ABOUT.NFO panel + XM deck on the right, and a cracktro
+   starfield/scroller/equalizer strip along the bottom. Scoped under .kg so nothing leaks into the desktop. */
+.kg {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: #090612;
+  color: #b48cff;
+}
+
+/* Thin animated metallic copper/raster bar at the top edge, classic cracktro signature. */
+.kg-raster {
+  height: 3px;
+  flex: none;
+  background: linear-gradient(90deg, #1b0a33, #00e5c8, #ffe08a, #ff5fa2, #7a42ff, #1b0a33);
+  background-size: 200% 100%;
+  animation: kg-sweep 6s linear infinite;
+}
+@keyframes kg-sweep {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+@media (prefers-reduced-motion: reduce) { .kg-raster { animation: none; } }
+
+.kg-main { display: grid; grid-template-columns: 400px minmax(0, 1fr); align-items: stretch; flex: 1; min-height: 0; }
+
+/* Left artwork bay: sunken dark-steel bezel with corner DOS filename badge and light CRT scanline sheen. */
+.kg-stage {
+  position: relative;
+  border: 2px solid;
+  border-color: #14141a #6a6a78 #6a6a78 #14141a;
+  background: #000;
+  overflow: hidden;
+}
+.kg-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 240 / 230;
+  image-rendering: pixelated;
+}
+.kg-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0) 0 2px, rgb(0 0 0 / .11) 2px 3px);
+  box-shadow: inset 0 0 18px rgb(0 0 0 / .45);
+}
+.kg-tag {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  z-index: 2;
+  padding: 1px 5px;
+  background: #0c0716cc;
+  border: 1px solid #5c3a8a;
+  color: #7ff;
+  font: 700 10px/1.4 "Courier New", monospace;
+  letter-spacing: .06em;
+}
+.kg-pick {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 3px;
+  background: #0c0716dd;
+  border: 1px solid #5c3a8a;
+  color: #e8e8f0;
+  font: 700 11px/1.4 "Courier New", monospace;
+}
+.kg-count { padding: 0 3px; color: #ffe08a; }
+.kg-pick button {
+  appearance: none;
+  padding: 0 5px;
+  background: #231738;
+  border: 1px solid #52387a;
+  color: #7ff;
+  font: 700 10px/1.5 "Courier New", monospace;
+}
+.kg-pick button:hover, .kg-pick button:focus-visible { color: #fff; background: #c2327f; border-color: #ff9ad0; outline: none; }
+.kg-pick .kg-rnd { margin-left: 2px; color: #ffe08a; }
+
+/* Right column: dark ribbed metallic keygen body. */
+.kg-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px 7px;
+  min-width: 0;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #1b122e 0%, #0c0718 100%);
+  border-left: 1px solid #2e2048;
+}
+
+/* Header: release metadata strip + beat LEDs + chrome cracking-group logo. */
+.kg-head { text-align: center; }
+.kg-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  padding: 1px 5px;
+  background: #07040e;
+  border: 1px solid #30224a;
+  color: #9e8ec4;
+  font: 700 10px/1.4 "Courier New", monospace;
+  letter-spacing: .06em;
+}
+.kg-ver { color: #ffe08a; }
+.kg-leds { display: inline-flex; gap: 4px; align-items: center; }
+.kg-led {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #2b2438;
+  border: 1px solid #000;
+}
+.kg-led.on { background: #2bff9a; box-shadow: 0 0 5px #2bff9a; }
+.kg-led.hot { background: #ff5fa2; box-shadow: 0 0 6px #ff5fa2; }
+
+.kg-logo {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 74px;
+  line-height: .82;
+  font-weight: 400;
+  letter-spacing: .12em;
+  margin-right: -.12em;
+  background: linear-gradient(#fff 14%, #9fd4ff 38%, #261046 50%, #ff9ad0 60%, #fff 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 2px 0 #140a1e) drop-shadow(-1px -1px 0 #140a1e) drop-shadow(3px 3px 0 #c2327f);
+}
+.kg-sub {
+  margin: 2px 0 0;
+  font-family: var(--font-title);
+  font-size: 16px;
+  line-height: 1.05;
+  letter-spacing: .05em;
+  color: #7ff;
+  text-transform: uppercase;
+}
+.kg-sub i { display: block; font-style: normal; font-size: 14px; color: #ffe08a; letter-spacing: .04em; }
+
+/* Tabbed keygen dialog wrapper. */
+.kg-panel { display: flex; flex-direction: column; min-width: 0; }
+.kg-tabs { display: flex; gap: 2px; padding-left: 3px; }
+.kg-tabs button {
+  appearance: none;
+  padding: 2px 9px 3px;
+  background: #2b2b32;
+  color: #9c9ca8;
+  border: 2px solid;
+  border-color: #5a5a66 #141418 transparent #5a5a66;
+  font: 700 10px/1.3 "Courier New", monospace;
+  letter-spacing: .06em;
+  position: relative;
+  top: 2px;
+}
+.kg-tabs button:hover { color: #fff; }
+.kg-tabs button.active {
+  background: #3d3d46;
+  color: #ffe08a;
+  border-color: #8c8c9a #16161c #3d3d46 #8c8c9a;
+  z-index: 2;
+}
+
+/* The bevelled steel dialog box. */
+.kg-dlg {
+  margin: 0;
+  padding: 8px 8px 8px;
+  background: #3d3d46;
+  border: 2px solid;
+  border-color: #8c8c9a #16161c #16161c #8c8c9a;
+  box-shadow: inset 1px 1px 0 #585864, 3px 3px 0 #0009;
+  color: #e8e8ee;
+  font: 12px/1.3 Tahoma, Verdana, sans-serif;
+}
+
+/* Keygen form fields: recessed black LCD wells with phosphor-bright monospace text. */
+.kg-dlg label {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+.kg-dlg label > span {
+  font: 700 10px/1 "Courier New", monospace;
+  letter-spacing: .05em;
+  color: #d2d2dc;
+}
+.kg-dlg input, .kg-dlg output {
+  display: block;
+  min-width: 0;
+  padding: 3px 6px;
+  background: #0a0c12;
+  color: #ffe08a;
+  border: 2px solid;
+  border-color: #16161c #7c7c88 #7c7c88 #16161c;
+  font: 700 12px/1.3 "Courier New", monospace;
+  border-radius: 0;
+}
+.kg-dlg input::placeholder { color: #58586c; font-weight: 400; }
+.kg-dlg input:focus { outline: 1px dotted #7ff; outline-offset: -3px; }
+.kg-dlg output {
+  color: #39ff9e;
+  letter-spacing: .04em;
+  text-shadow: 0 0 6px rgb(57 255 158 / .35);
+  user-select: all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kg-log {
+  margin: 0 0 7px;
+  padding: 3px 6px;
+  background: #0a0c12;
+  color: #7ff;
+  border: 1px solid;
+  border-color: #16161c #6e6e7a #6e6e7a #16161c;
+  font: 11px/1.3 "Courier New", monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Chunky 3D bevelled keygen buttons. */
+.kg-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.kg-row button {
+  appearance: none;
+  flex: 1 0 30%;
+  min-width: 0;
+  padding: 3px 4px;
+  background: linear-gradient(180deg, #dcdce2 0%, #bcbcc6 100%);
+  color: #111;
+  border: 2px solid;
+  border-color: #fff #52525c #52525c #fff;
+  font: 700 11px/1.3 "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.kg-row button.kg-primary {
+  background: linear-gradient(180deg, #ffe99e 0%, #e5b84b 100%);
+  border-color: #fff6d0 #7a5812 #7a5812 #fff6d0;
+}
+.kg-row button:hover, .kg-row button:focus-visible {
+  background: #fff;
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+.kg-row button:active { border-color: #52525c #fff #fff #52525c; }
+
+/* ABOUT.NFO view: authentic ANSI/NFO dark terminal well inside the bevelled dialog. */
+.kg-nfo {
+  padding: 6px;
+  background: #2f2f38;
+}
+.kg-ascii {
+  margin: 0 0 5px;
+  padding: 4px 5px;
+  background: #07050f;
+  border: 1px solid #14141c;
+  color: #7ff;
+  font: 700 10.5px/1.15 "Courier New", monospace;
+  text-align: center;
+  overflow: hidden;
+  text-shadow: 0 0 6px rgb(119 255 255 / .3);
+}
+.kg-specs {
+  margin: 0 0 5px;
+  padding: 5px 6px;
+  background: #07050f;
+  border: 1px solid;
+  border-color: #14141c #5c5c6a #5c5c6a #14141c;
+  font: 11px/1.35 "Courier New", monospace;
+}
+.kg-specs > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 4px; }
+.kg-specs dt { color: #ffe08a; font-weight: 700; }
+.kg-specs dd { margin: 0; color: #dcdcf0; overflow-wrap: anywhere; }
+.kg-nfo-note {
+  margin: 0 0 5px;
+  padding: 0 2px;
+  color: #c8c8d8;
+  font: 11px/1.3 Tahoma, Verdana, sans-serif;
+}
+.kg-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+  margin-bottom: 6px;
+  padding: 3px 6px;
+  background: #07050f;
+  border: 1px solid #3c2860;
+  font: 700 11px/1.4 "Courier New", monospace;
+}
+.kg-dlg a, .kg-dlg a:visited { color: #39ff9e; text-decoration: none; }
+.kg-dlg a:hover { color: #fff; text-decoration: underline; }
+.kg-row-nfo button { flex: 1 1 0; }
+
+/* Mini XM-player status bar at the bottom of the right column. */
+.kg-now {
+  margin: 0;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #07040e;
+  border: 1px solid;
+  border-color: #14141c #443460 #443460 #14141c;
+  font: 700 10px/1.3 "Courier New", monospace;
+  color: #b48cff;
+}
+.kg-deck-tag {
+  padding: 0 4px;
+  background: #c2327f;
+  color: #fff;
+  letter-spacing: .05em;
+}
+.kg-deck-track {
+  flex: 1;
+  min-width: 0;
+  color: #ff9ad0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kg-deck-bpm { color: #7ff; flex: none; }
+
+/* Bottom cracktro strip: scrolling message above, level meter below. */
+.kg-fx {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 84;
+  flex: none;
+  image-rendering: pixelated;
+  border-top: 2px solid #3b1c66;
+}
+
+/* Keygens were never resizable: fixed to its contents. */
+.app-win[data-skin=keygen] { resize: none; }
+.app-win[data-skin=keygen] .app-body { scrollbar-width: none; }
+
+/* Narrow (phone): stacks into one column, picture first. */
+@container (max-width: 640px) {
+  .kg-main { grid-template-columns: minmax(0, 1fr); }
+  .kg-logo { font-size: 62px; }
+  .kg-fx { aspect-ratio: 720 / 120; }
+}

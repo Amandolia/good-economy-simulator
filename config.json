@@ -1,0 +1,31 @@
+{
+  "_about": "Settings for hunt.py. Dollar figures are Claude Code's own cost estimate for a run. Nothing is billed; they are only a ruler for how much of the plan is used.",
+  "weekly_cap_usd": 220,
+  "plan_share": 0.4,
+  "_plan_share": "The share of the whole weekly plan that weekly_cap_usd stands for. Only the status page's wording uses it; change both together.",
+  "_weekly_cap_usd": "About 40% of the weekly plan limit, the user's choice on 2026-12-23. See 'How the cap was set' in README.md.",
+  "daily_share": 0.3,
+  "_daily_share": "At most this share of the weekly cap in one day, so one busy day can't eat the week.",
+  "ai_hours": [7, 22],
+  "min_hours_between_mail_scouts": 3,
+  "search_hour": {"Casca": 8, "Guts": 11, "Isidro": 14, "Griffith": 17},
+  "_search_hour": "The daily search slots. Who gets which one swaps round every day, so nobody always searches first.",
+  "max_applications_per_day": 4,
+  "hold_sites": ["icims.com"],
+  "_hold_sites": "Hiring systems no application goes through for now. Jobs there keep their place in line. iCIMS went offline on 2026-12-17 over a security incident; the user said to hold until they declare it safe (2026-12-24). Take it out of the list to let the waiting jobs go.",
+  "home_line": true,
+  "_home_line": "The Skull Knight's browser uses the home connection, not the VPN. A VPN looks like a data center, which hiring systems flag as a likely fake applicant. false puts it back on the VPN.",
+  "scout_model": "sonnet", "apply_model": "opus", "tune_model": "opus", "prep_model": "opus",
+  "engine": "auto",
+  "_engine": "Which AI runs the crew: 'auto' (uses whichever signed-in provider is available with automatic fallback), 'claude', 'antigravity', 'codex', 'gemini', 'openai', or 'ollama'. Run `python3 setup.py` to configure.",
+  "agy_models": {"sonnet": "gemini-4-neon-medium", "opus": "gemini-4-neon-high", "haiku": "gemini-4-neon-low"},
+  "provider_models": {
+    "codex": {"haiku": "gpt-5.1-codex-mini", "sonnet": "gpt-5.1-codex", "opus": "gpt-5.1-codex"},
+    "gemini": {"haiku": "gemini-2.5-flash", "sonnet": "gemini-2.5-pro", "opus": "gemini-2.5-pro"},
+    "openai": {"haiku": "gpt-4o-mini", "sonnet": "gpt-4o", "opus": "gpt-4o"},
+    "ollama": {"haiku": "qwen2.5:7b", "sonnet": "qwen2.5:14b", "opus": "qwen2.5:32b"}
+  },
+  "tunes_per_day": 1, "tune_after_results": 30,
+  "_tune": "Rickert's tune-up: a Claude model reviews what he learned once this many new results are in. One Griffith trip brings about 12, so 30 means roughly once a day (was 8 and 3 a day until 2026-12-23).",
+  "limits_usd": {"scout": 1.2, "patrol": 1, "door": 1.5, "mail": 1.5, "apply": 8, "tune": 1, "prep": 3}
+}

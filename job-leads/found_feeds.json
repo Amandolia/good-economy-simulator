@@ -1,0 +1,2648 @@
+{
+ "Delta Air Lines": {
+  "site": "delta.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "Walmart": {
+  "site": "walmart.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "Chick-fil-A": {
+  "site": "chick-fil-a.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Genuine Parts": {
+  "site": "genpt.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Genuine Parts",
+    "url": "https://jobs.genpt.com/sitemap.xml"
+   },
+   2145
+  ],
+  "tried": "2026-12-23"
+ },
+ "Global Payments": {
+  "site": "globalpayments.com",
+  "feed": [
+   "workday",
+   {
+    "host": "globalpayments.wd1.myworkdayjobs.com",
+    "tenant": "tsys",
+    "site": "TSYS",
+    "name": "Global Payments"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Equifax": {
+  "site": "equifax.com",
+  "feed": [
+   "workday",
+   {
+    "host": "equifax.wd5.myworkdayjobs.com",
+    "tenant": "equifax",
+    "site": "External",
+    "name": "Equifax"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Inspire Brands": {
+  "site": "inspirebrands.com",
+  "feed": [
+   "workday",
+   {
+    "host": "inspirebrands.wd5.myworkdayjobs.com",
+    "tenant": "inspirebrands",
+    "site": "InspireCareers",
+    "name": "Inspire Brands"
+   },
+   72
+  ],
+  "tried": "2026-12-23"
+ },
+ "Mercedes-Benz USA": {
+  "site": "mbusa.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "mercedes",
+    "slug": "483",
+    "name": "Mercedes-Benz USA"
+   },
+   13
+  ],
+  "tried": "2026-12-23"
+ },
+ "Porsche Cars North America": {
+  "site": "porsche.com/usa",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Papa Johns": {
+  "site": "papajohns.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Papa Johns",
+    "url": "https://jobs.papajohns.com/sitemap.xml"
+   },
+   5103
+  ],
+  "tried": "2026-12-23"
+ },
+ "Carter's": {
+  "site": "carters.com",
+  "feed": [
+   "workday",
+   {
+    "host": "carters.wd1.myworkdayjobs.com",
+    "tenant": "carters",
+    "site": "CartersCareers",
+    "name": "Carter's"
+   },
+   634
+  ],
+  "tried": "2026-12-23"
+ },
+ "Rollins": {
+  "site": "rollins.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Graphic Packaging": {
+  "site": "graphicpkg.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Graphic Packaging",
+    "url": "https://careers.graphicpkg.com/sitemap.xml"
+   },
+   264
+  ],
+  "tried": "2026-12-23"
+ },
+ "Georgia-Pacific": {
+  "site": "gp.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "avature",
+    "slug": "koch.avature.net/en_US/careers",
+    "name": "Koch (Georgia-Pacific)"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Synovus": {
+  "site": "synovus.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Synovus",
+    "url": "https://careers.synovus.com/sitemap.xml"
+   },
+   167
+  ],
+  "tried": "2026-12-23"
+ },
+ "Gas South": {
+  "site": "gassouth.com",
+  "feed": [
+   "greenhouse",
+   "gassouth",
+   0
+  ],
+  "tried": "2026-12-23"
+ },
+ "Floor & Decor": {
+  "site": "flooranddecor.com",
+  "feed": [
+   "workday",
+   {
+    "host": "flooranddecoroutlets.wd1.myworkdayjobs.com",
+    "tenant": "flooranddecoroutlets",
+    "site": "FloorandDecorCareers",
+    "name": "Floor & Decor"
+   },
+   1883
+  ],
+  "tried": "2026-12-23"
+ },
+ "Jackson Healthcare": {
+  "site": "jacksonhealthcare.com",
+  "feed": [
+   "workday",
+   {
+    "host": "jacksonhealthcare.wd1.myworkdayjobs.com",
+    "tenant": "jacksonhealthcare",
+    "site": "careers-jacksonhealthcare",
+    "name": "Jackson Healthcare"
+   },
+   41
+  ],
+  "tried": "2026-12-23"
+ },
+ "Waffle House": {
+  "site": "wafflehouse.com",
+  "feed": [
+   "smartrecruiters",
+   "WaffleHouse1",
+   2
+  ],
+  "tried": "2026-12-23"
+ },
+ "Cox Enterprises": {
+  "site": "coxenterprises.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Cox Enterprises",
+    "url": "https://jobs.coxenterprises.com/sitemap.xml"
+   },
+   753
+  ],
+  "tried": "2026-12-23"
+ },
+ "NCR Voyix": {
+  "site": "ncrvoyix.com",
+  "feed": [
+   "workday",
+   {
+    "host": "ncr.wd1.myworkdayjobs.com",
+    "tenant": "ncr",
+    "site": "ext_us",
+    "name": "NCR Voyix"
+   },
+   172
+  ],
+  "tried": "2026-12-23"
+ },
+ "State Farm": {
+  "site": "statefarm.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Honeywell": {
+  "site": "honeywell.com",
+  "feed": [
+   "oracle",
+   {
+    "host": "ibqbjb.fa.ocs",
+    "site": "Honeywell",
+    "name": "Honeywell"
+   },
+   66
+  ],
+  "tried": "2026-12-23"
+ },
+ "Emory Healthcare": {
+  "site": "emoryhealthcare.org",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Emory University": {
+  "site": "emory.edu",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Piedmont": {
+  "site": "piedmont.org",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Northside Hospital": {
+  "site": "northside.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "CDC Foundation": {
+  "site": "cdcfoundation.org",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "adp",
+    "slug": "014dfa20-d261-4f83-8d77-5edb4e15f0f8",
+    "name": "CDC Foundation"
+   },
+   20
+  ],
+  "tried": "2026-12-23"
+ },
+ "Georgia Tech": {
+  "site": "gatech.edu",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "oneusg",
+    "slug": "03000",
+    "name": "Georgia Tech"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Georgia State": {
+  "site": "gsu.edu",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "oneusg",
+    "slug": "00000",
+    "name": "Georgia public university"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Kennesaw State": {
+  "site": "kennesaw.edu",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "oneusg",
+    "slug": "43000",
+    "name": "Kennesaw State University"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "SCAD": {
+  "site": "scad.edu",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "pageup",
+    "slug": "1090/cw",
+    "name": "SCAD"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Clark Atlanta": {
+  "site": "cau.edu",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "own",
+    "slug": "clark-atlanta",
+    "name": "Clark Atlanta University"
+   },
+   24
+  ],
+  "tried": "2026-12-23"
+ },
+ "Mercer": {
+  "site": "mercer.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "merceruniversity.wd1.myworkdayjobs.com",
+    "tenant": "merceruniversity",
+    "site": "external",
+    "name": "Mercer"
+   },
+   97
+  ],
+  "tried": "2026-12-23"
+ },
+ "Oglethorpe": {
+  "site": "oglethorpe.edu",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Georgia Public Broadcasting": {
+  "site": "gpb.org",
+  "feed": [
+   "workday",
+   {
+    "host": "georgia.wd5.myworkdayjobs.com",
+    "tenant": "georgia",
+    "site": "TGC",
+    "name": "Technical College System of Georgia"
+   },
+   1661
+  ],
+  "tried": "2026-12-23"
+ },
+ "Gray Media": {
+  "site": "graymedia.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "ukg",
+    "slug": "recruiting.ultipro.com/GRA1017GRYT/JobBoard/ae441110-89bd-444d-8ad2-b76c7b9db7a9",
+    "name": "Gray Media"
+   },
+   100
+  ],
+  "tried": "2026-12-23"
+ },
+ "Cox Media Group": {
+  "site": "coxmediagroup.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Cox Media Group",
+    "url": "https://careers.cmg.com/sitemap.xml"
+   },
+   90
+  ],
+  "tried": "2026-12-23"
+ },
+ "Tyler Perry Studios": {
+  "site": "tylerperrystudios.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Trilith Studios": {
+  "site": "trilithstudios.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Atlanta Braves": {
+  "site": "mlb.com/braves/team/jobs",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "TeamWork Online"
+ },
+ "AMB Sports": {
+  "site": "ambse.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "TeamWork Online"
+ },
+ "Live Nation": {
+  "site": "livenationentertainment.com",
+  "feed": [
+   "workday",
+   {
+    "host": "livenation.wd503.myworkdayjobs.com",
+    "tenant": "livenation",
+    "site": "LNExternalSite",
+    "name": "Live Nation"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "BBDO": {
+  "site": "bbdoatl.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "22squared": {
+  "site": "22squared.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "ukg",
+    "slug": "recruiting.ultipro.com/GUI1004GGINC/JobBoard/d3daaef0-d516-46f9-9f8e-1856286257d6",
+    "name": "22squared"
+   },
+   3
+  ],
+  "tried": "2026-12-23"
+ },
+ "VaynerMedia": {
+  "site": "vaynermedia.com",
+  "feed": [
+   "greenhouse",
+   "vaynermedia",
+   79
+  ],
+  "tried": "2026-12-23"
+ },
+ "Moxie": {
+  "site": "moxieusa.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange (its owner, Publicis)"
+ },
+ "Fitzco": {
+  "site": "fitzco.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Lewis": {
+  "site": "lewiscommunications.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "bamboohr",
+    "slug": "lewiscommunications",
+    "name": "Lewis"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Crawford Media": {
+  "site": "crawfordmedia.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Cobb County": {
+  "site": "cobbcounty.org",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "neogov",
+    "slug": "cobbcounty",
+    "name": "Cobb County"
+   },
+   60
+  ],
+  "tried": "2026-12-23"
+ },
+ "Gwinnett County": {
+  "site": "gwinnettcounty.com",
+  "feed": [
+   "oracle",
+   {
+    "host": "ibphjb.fa.ocs",
+    "site": "gwinnett",
+    "name": "Gwinnett County"
+   },
+   61
+  ],
+  "tried": "2026-12-23"
+ },
+ "Fulton County": {
+  "site": "fultoncountyga.gov",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "neogov",
+    "slug": "fulton",
+    "name": "Fulton County"
+   },
+   50
+  ],
+  "tried": "2026-12-23"
+ },
+ "Carter Center": {
+  "site": "cartercenter.org",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "Emory University's job site (iCIMS)"
+ },
+ "CARE": {
+  "site": "care.org",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "taleo",
+    "slug": "phg.tbe.taleo.net/phg02/ats|CAREUSA|52",
+    "name": "CARE"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Habitat for Humanity": {
+  "site": "habitat.org",
+  "feed": [
+   "workday",
+   {
+    "host": "habitat.wd12.myworkdayjobs.com",
+    "tenant": "habitat",
+    "site": "External",
+    "name": "Habitat for Humanity"
+   },
+   12
+  ],
+  "tried": "2026-12-23"
+ },
+ "Boys & Girls Clubs": {
+  "site": "bgca.org",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Arthritis Foundation": {
+  "site": "arthritis.org",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "adp",
+    "slug": "a45340ec-85be-49bd-9535-cbe9c4332144",
+    "name": "Arthritis Foundation"
+   },
+   5
+  ],
+  "tried": "2026-12-23"
+ },
+ "Bloomin Brands": {
+  "site": "bloominbrands.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Bloomin Brands",
+    "url": "https://careers.outback.com/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Mosaic": {
+  "site": "mosaicco.com",
+  "feed": [
+   "workday",
+   {
+    "host": "mosaic.wd5.myworkdayjobs.com",
+    "tenant": "mosaic",
+    "site": "mosaic",
+    "name": "Mosaic"
+   },
+   94
+  ],
+  "tried": "2026-12-23"
+ },
+ "Lazydays": {
+  "site": "lazydays.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Syniverse": {
+  "site": "syniverse.com",
+  "feed": [
+   "workday",
+   {
+    "host": "syniverse.wd1.myworkdayjobs.com",
+    "tenant": "syniverse",
+    "site": "SyniverseCareers",
+    "name": "Syniverse"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Kforce": {
+  "site": "kforce.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Tampa Airport": {
+  "site": "tampaairport.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "own",
+    "slug": "tampa-airport",
+    "name": "Tampa International Airport"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "SeaWorld": {
+  "site": "unitedparks.com",
+  "feed": [
+   "workday",
+   {
+    "host": "seaworldentertainment.wd1.myworkdayjobs.com",
+    "tenant": "seaworldentertainment",
+    "site": "SEA",
+    "name": "United Parks (SeaWorld)"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "BayCare": {
+  "site": "baycare.org",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "Tampa General": {
+  "site": "tgh.org",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "paylocity",
+    "slug": "d51bd0bb-683f-40f5-8a17-9b5c6c98895e",
+    "name": "Tampa General"
+   },
+   5
+  ],
+  "tried": "2026-12-23"
+ },
+ "AdventHealth": {
+  "site": "adventhealth.com",
+  "feed": [
+   "workday",
+   {
+    "host": "adventhealth.wd12.myworkdayjobs.com",
+    "tenant": "adventhealth",
+    "site": "AH_External_Career_Site",
+    "name": "AdventHealth"
+   },
+   2000
+  ],
+  "tried": "2026-12-23"
+ },
+ "USF": {
+  "site": "usf.edu",
+  "feed": [
+   "oracle",
+   {
+    "host": "fa-ewkd-saasfaprod1.fa.ocs",
+    "site": "CX_1",
+    "name": "University of South Florida"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "University of Tampa": {
+  "site": "ut.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "utampa.wd1.myworkdayjobs.com",
+    "tenant": "utampa",
+    "site": "Staff",
+    "name": "University of Tampa"
+   },
+   31
+  ],
+  "tried": "2026-12-23"
+ },
+ "Eckerd": {
+  "site": "eckerd.edu",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "exacthire",
+    "slug": "eckerd:286",
+    "name": "Eckerd College"
+   },
+   12
+  ],
+  "tried": "2026-12-24"
+ },
+ "Saint Leo": {
+  "site": "saintleo.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "saintleo.wd503.myworkdayjobs.com",
+    "tenant": "saintleo",
+    "site": "SLU",
+    "name": "Saint Leo"
+   },
+   32
+  ],
+  "tried": "2026-12-23"
+ },
+ "Tampa Bay Times": {
+  "site": "tampabay.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "adp",
+    "slug": "8c64d493-1027-445e-9378-39c4e859f2b6",
+    "name": "Tampa Bay Times"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Nexstar": {
+  "site": "nexstar.tv",
+  "feed": [
+   "workday",
+   {
+    "host": "nexstar.wd5.myworkdayjobs.com",
+    "tenant": "nexstar",
+    "site": "nexstar",
+    "name": "Nexstar"
+   },
+   682
+  ],
+  "tried": "2026-12-23"
+ },
+ "Resorts World": {
+  "site": "rwlasvegas.com",
+  "feed": [
+   "workday",
+   {
+    "host": "rwlasvegas.wd501.myworkdayjobs.com",
+    "tenant": "rwlasvegas",
+    "site": "RWLV_External_Careers",
+    "name": "Resorts World"
+   },
+   89
+  ],
+  "tried": "2026-12-23"
+ },
+ "Fontainebleau": {
+  "site": "fontainebleaulasvegas.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "own",
+    "slug": "fontainebleau",
+    "name": "Fontainebleau Las Vegas"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Station Casinos": {
+  "site": "stationcasinos.com",
+  "feed": [
+   "oracle",
+   {
+    "host": "ejfh.fa.us6",
+    "site": "StationCasinos",
+    "name": "Station Casinos"
+   },
+   200
+  ],
+  "tried": "2026-12-23"
+ },
+ "Circa": {
+  "site": "circalasvegas.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Golden Entertainment": {
+  "site": "goldenent.com",
+  "feed": [
+   "workday",
+   {
+    "host": "goldenent.wd501.myworkdayjobs.com",
+    "tenant": "goldenent",
+    "site": "GoldenEntCareers",
+    "name": "Golden Entertainment"
+   },
+   6
+  ],
+  "tried": "2026-12-23"
+ },
+ "Sphere": {
+  "site": "sphereentertainmentco.com",
+  "feed": [
+   "greenhouse",
+   "sphereentertainment",
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "AEG": {
+  "site": "aegworldwide.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "AEG",
+    "url": "https://aegworldwide.com/sitemap.xml"
+   },
+   130
+  ],
+  "tried": "2026-12-23"
+ },
+ "Las Vegas Raiders": {
+  "site": "raiders.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "adp",
+    "slug": "58d2d945-3a8e-4bea-81f1-e18a4a93c137",
+    "name": "Las Vegas Raiders"
+   },
+   3
+  ],
+  "tried": "2026-12-23"
+ },
+ "UFC/TKO": {
+  "site": "tkogrp.com",
+  "feed": [
+   "workday",
+   {
+    "host": "wwecorp.wd5.myworkdayjobs.com",
+    "tenant": "wwecorp",
+    "site": "TKO",
+    "name": "UFC/TKO"
+   },
+   56
+  ],
+  "tried": "2026-12-23"
+ },
+ "LVCVA": {
+  "site": "lvcva.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "neogov",
+    "slug": "lvcva",
+    "name": "LVCVA"
+   },
+   18
+  ],
+  "tried": "2026-12-23"
+ },
+ "Allegiant": {
+  "site": "allegiantair.com",
+  "feed": [
+   "lever",
+   "allegiantair",
+   58
+  ],
+  "tried": "2026-12-23"
+ },
+ "Switch": {
+  "site": "switch.com",
+  "feed": [
+   "greenhouse",
+   "switch-data-centers",
+   78
+  ],
+  "tried": "2026-12-24"
+ },
+ "Zappos": {
+  "site": "zappos.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "Amazon's job site"
+ },
+ "Southwest Gas": {
+  "site": "swgas.com",
+  "feed": [
+   "oracle",
+   {
+    "host": "ebtw.fa.us2",
+    "site": "CX_1",
+    "name": "Southwest Gas"
+   },
+   9
+  ],
+  "tried": "2026-12-23"
+ },
+ "NV Energy": {
+  "site": "nvenergy.com",
+  "feed": [
+   "oracle",
+   {
+    "host": "fa-essf-saasfaprod1.fa.ocs",
+    "site": "CX_1",
+    "name": "NV Energy"
+   },
+   186
+  ],
+  "tried": "2026-12-23"
+ },
+ "Light & Wonder": {
+  "site": "lnw.com",
+  "feed": [
+   "workday",
+   {
+    "host": "lnw.wd5.myworkdayjobs.com",
+    "tenant": "lnw",
+    "site": "LightWonderExternalCareers",
+    "name": "Light & Wonder"
+   },
+   120
+  ],
+  "tried": "2026-12-23"
+ },
+ "IGT": {
+  "site": "igt.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "IGT",
+    "url": "https://jobs.igt.com/sitemap.xml"
+   },
+   169
+  ],
+  "tried": "2026-12-23"
+ },
+ "UNLV": {
+  "site": "unlv.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "nshe.wd1.myworkdayjobs.com",
+    "tenant": "nshe",
+    "site": "UNLV-External",
+    "name": "UNLV"
+   },
+   141
+  ],
+  "tried": "2026-12-23"
+ },
+ "Intermountain": {
+  "site": "intermountainhealthcare.org",
+  "feed": [
+   "workday",
+   {
+    "host": "imh.wd108.myworkdayjobs.com",
+    "tenant": "imh",
+    "site": "IntermountainCareers",
+    "name": "Intermountain"
+   },
+   1500
+  ],
+  "tried": "2026-12-23"
+ },
+ "Sinclair": {
+  "site": "sbgi.net",
+  "feed": [
+   "oracle",
+   {
+    "host": "edyy.fa.us2",
+    "site": "CX_2002",
+    "name": "Sinclair"
+   },
+   200
+  ],
+  "tried": "2026-12-23"
+ },
+ "Lockheed Martin": {
+  "site": "lockheedmartin.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "pcsx",
+    "slug": "lockheedmartin/lockheedmartin.com",
+    "name": "Lockheed Martin"
+   },
+   48
+  ],
+  "tried": "2026-12-24"
+ },
+ "Northrop Grumman": {
+  "site": "northropgrumman.com",
+  "feed": [
+   "workday",
+   {
+    "host": "ngc.wd1.myworkdayjobs.com",
+    "tenant": "ngc",
+    "site": "Northrop_Grumman_External_Site",
+    "name": "Northrop Grumman"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Booz Allen": {
+  "site": "boozallen.com",
+  "feed": [
+   "workday",
+   {
+    "host": "bah.wd1.myworkdayjobs.com",
+    "tenant": "bah",
+    "site": "BAH_Jobs",
+    "name": "Booz Allen"
+   },
+   1861
+  ],
+  "tried": "2026-12-23"
+ },
+ "Deloitte": {
+  "site": "deloitte.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "avature",
+    "slug": "apply.deloitte.com/en_US/careers",
+    "name": "Deloitte"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Freddie Mac": {
+  "site": "freddiemac.com",
+  "feed": [
+   "workday",
+   {
+    "host": "freddiemac.wd5.myworkdayjobs.com",
+    "tenant": "freddiemac",
+    "site": "External",
+    "name": "Freddie Mac"
+   },
+   69
+  ],
+  "tried": "2026-12-23"
+ },
+ "Fannie Mae": {
+  "site": "fanniemae.com",
+  "feed": [
+   "workday",
+   {
+    "host": "fanniemae.wd1.myworkdayjobs.com",
+    "tenant": "fanniemae",
+    "site": "FannieMaeCareers",
+    "name": "Fannie Mae"
+   },
+   59
+  ],
+  "tried": "2026-12-23"
+ },
+ "AES": {
+  "site": "aes.com",
+  "feed": [
+   "workday",
+   {
+    "host": "aes.wd1.myworkdayjobs.com",
+    "tenant": "aes",
+    "site": "AES_US",
+    "name": "AES"
+   },
+   123
+  ],
+  "tried": "2026-12-23"
+ },
+ "SAIC": {
+  "site": "saic.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "AARP": {
+  "site": "aarp.org",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Smithsonian": {
+  "site": "si.edu",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "pinpoint",
+    "slug": "trustcareers.si.edu",
+    "name": "Smithsonian"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "PBS": {
+  "site": "pbs.org",
+  "feed": [
+   "workday",
+   {
+    "host": "vhr-pbs.wd115.myworkdayjobs.com",
+    "tenant": "vhr_pbs",
+    "site": "PBSCareers",
+    "name": "PBS"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "NPR": {
+  "site": "npr.org",
+  "feed": [
+   "greenhouse",
+   "nationalpublicradioinc",
+   16
+  ],
+  "tried": "2026-12-23"
+ },
+ "American Red Cross": {
+  "site": "redcross.org",
+  "feed": [
+   "workday",
+   {
+    "host": "americanredcross.wd1.myworkdayjobs.com",
+    "tenant": "americanredcross",
+    "site": "American_Red_Cross_Careers",
+    "name": "American Red Cross"
+   },
+   342
+  ],
+  "tried": "2026-12-23"
+ },
+ "US Chamber": {
+  "site": "uschamber.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "NAR": {
+  "site": "nar.realtor",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "applicantstack",
+    "slug": "realtors",
+    "name": "National Association of Realtors"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "AAMC": {
+  "site": "aamc.org",
+  "feed": [
+   "workday",
+   {
+    "host": "aamc.wd5.myworkdayjobs.com",
+    "tenant": "aamc",
+    "site": "AAMC",
+    "name": "AAMC"
+   },
+   9
+  ],
+  "tried": "2026-12-23"
+ },
+ "American Heart": {
+  "site": "heart.org",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "World Bank": {
+  "site": "worldbank.org",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "csod",
+    "slug": "worldbankgroup/1",
+    "name": "World Bank"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Gallup": {
+  "site": "gallup.com",
+  "feed": [
+   "greenhouse",
+   "gallup",
+   28
+  ],
+  "tried": "2026-12-23"
+ },
+ "Pew Research": {
+  "site": "pewresearch.org",
+  "feed": [
+   "workday",
+   {
+    "host": "pewtrusts.wd5.myworkdayjobs.com",
+    "tenant": "pewtrusts",
+    "site": "CenterExternal",
+    "name": "Pew Research"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Brookings": {
+  "site": "brookings.edu",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Atlantic Council": {
+  "site": "atlanticcouncil.org",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "WETA": {
+  "site": "weta.org",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "JournalismJobs"
+ },
+ "The Atlantic": {
+  "site": "theatlantic.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "Built In"
+ },
+ "POLITICO": {
+  "site": "politico.com",
+  "feed": [
+   "workday",
+   {
+    "host": "politico.wd108.myworkdayjobs.com",
+    "tenant": "politico",
+    "site": "POLITICO",
+    "name": "POLITICO"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Washington Post": {
+  "site": "washingtonpost.com",
+  "feed": [
+   "workday",
+   {
+    "host": "washpost.wd5.myworkdayjobs.com",
+    "tenant": "washpost",
+    "site": "washingtonpostcareers",
+    "name": "Washington Post"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Commanders": {
+  "site": "commanders.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "TeamWork Online"
+ },
+ "C-SPAN": {
+  "site": "c-span.org",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Georgetown": {
+  "site": "georgetown.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "georgetown.wd1.myworkdayjobs.com",
+    "tenant": "georgetown",
+    "site": "Georgetown_Admin_Careers",
+    "name": "Georgetown"
+   },
+   134
+  ],
+  "tried": "2026-12-23"
+ },
+ "George Washington": {
+  "site": "gwu.edu",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "Inside Higher Ed and Chronicle (part of its jobs)"
+ },
+ "American University": {
+  "site": "american.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American University"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Howard": {
+  "site": "howard.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "howard.wd1.myworkdayjobs.com",
+    "tenant": "howard",
+    "site": "HU",
+    "name": "Howard"
+   },
+   163
+  ],
+  "tried": "2026-12-23"
+ },
+ "University of Maryland": {
+  "site": "umd.edu",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "George Mason": {
+  "site": "gmu.edu",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "George Mason University",
+    "url": "https://listings.jobs.gmu.edu/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "MedStar": {
+  "site": "medstarhealth.org",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Inova": {
+  "site": "inova.org",
+  "feed": [
+   "oracle",
+   {
+    "host": "elar.fa.us2",
+    "site": "CX_1",
+    "name": "Inova"
+   },
+   200
+  ],
+  "tried": "2026-12-23"
+ },
+ "GoDaddy": {
+  "site": "godaddy.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "GoDaddy",
+    "url": "https://careers.godaddy/sitemap.xml"
+   },
+   19
+  ],
+  "tried": "2026-12-23"
+ },
+ "Insight": {
+  "site": "insight.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "eightfold",
+    "slug": "insight/insight.com",
+    "name": "Insight"
+   },
+   7
+  ],
+  "tried": "2026-12-23"
+ },
+ "Avnet": {
+  "site": "avnet.com",
+  "feed": [
+   "workday",
+   {
+    "host": "avnet.wd1.myworkdayjobs.com",
+    "tenant": "avnet",
+    "site": "External",
+    "name": "Avnet"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "PetSmart": {
+  "site": "petsmart.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Discount Tire": {
+  "site": "discounttire.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Discount Tire",
+    "url": "https://careers.discounttire.com/jobs-sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Freeport-McMoRan": {
+  "site": "fcx.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Freeport-McMoRan",
+    "url": "https://jobs.fcx.com/sitemap.xml"
+   },
+   383
+  ],
+  "tried": "2026-12-23"
+ },
+ "Banner Health": {
+  "site": "bannerhealth.com",
+  "feed": [
+   "workday",
+   {
+    "host": "bannerhealth.wd108.myworkdayjobs.com",
+    "tenant": "bannerhealth",
+    "site": "Careers",
+    "name": "Banner Health"
+   },
+   1363
+  ],
+  "tried": "2026-12-23"
+ },
+ "Taylor Morrison": {
+  "site": "taylormorrison.com",
+  "feed": [
+   "workday",
+   {
+    "host": "taylormorrison.wd1.myworkdayjobs.com",
+    "tenant": "taylormorrison",
+    "site": "TaylorMorrisonCareers",
+    "name": "Taylor Morrison"
+   },
+   52
+  ],
+  "tried": "2026-12-23"
+ },
+ "U-Haul": {
+  "site": "uhaul.com",
+  "feed": [
+   "workday",
+   {
+    "host": "uhaul.wd1.myworkdayjobs.com",
+    "tenant": "uhaul",
+    "site": "UhaulJobs",
+    "name": "U-Haul"
+   },
+   2000
+  ],
+  "tried": "2026-12-23"
+ },
+ "Phoenix Suns": {
+  "site": "suns.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "TeamWork Online"
+ },
+ "Arizona Cardinals": {
+  "site": "azcardinals.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "ukg",
+    "slug": "recruiting2.ultipro.com/ARI1001CARD/JobBoard/bfe37693-2c0a-46b6-af4e-f984b08a8e7f",
+    "name": "Arizona Cardinals"
+   },
+   6
+  ],
+  "tried": "2026-12-23"
+ },
+ "Arizona State": {
+  "site": "asu.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "asu.wd1.myworkdayjobs.com",
+    "tenant": "asu",
+    "site": "ASUStaffCareers",
+    "name": "Arizona State"
+   },
+   125
+  ],
+  "tried": "2026-12-23"
+ },
+ "Maricopa Colleges": {
+  "site": "maricopa.edu",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Ball": {
+  "site": "ball.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Ball",
+    "url": "https://jobs.ball.com/sitemap.xml"
+   },
+   241
+  ],
+  "tried": "2026-12-23"
+ },
+ "Arrow": {
+  "site": "arrow.com",
+  "feed": [
+   "workday",
+   {
+    "host": "arrow.wd1.myworkdayjobs.com",
+    "tenant": "arrow",
+    "site": "AC",
+    "name": "Arrow"
+   },
+   543
+  ],
+  "tried": "2026-12-23"
+ },
+ "Western Union": {
+  "site": "westernunion.com",
+  "feed": [
+   "workday",
+   {
+    "host": "westernunion.wd5.myworkdayjobs.com",
+    "tenant": "westernunion",
+    "site": "WesternUnionJobs",
+    "name": "Western Union"
+   },
+   71
+  ],
+  "tried": "2026-12-23"
+ },
+ "Liberty Media": {
+  "site": "libertymedia.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "own",
+    "slug": "liberty",
+    "name": "Liberty Media"
+   },
+   0
+  ],
+  "tried": "2026-12-24"
+ },
+ "Frontier Airlines": {
+  "site": "flyfrontier.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "ukg",
+    "slug": "recruiting2.ultipro.com/FRO1003FTAIR/JobBoard/1efcf859-1b48-4a31-b014-ef62bdcab988",
+    "name": "Frontier Airlines"
+   },
+   76
+  ],
+  "tried": "2026-12-23"
+ },
+ "Vail Resorts": {
+  "site": "vailresorts.com",
+  "feed": [
+   "news_feeds",
+   {
+    "kind": "rss",
+    "host": "jobs.vailresortscareers.com",
+    "name": "Vail Resorts"
+   },
+   5
+  ],
+  "tried": "2026-12-23"
+ },
+ "Molson Coors": {
+  "site": "molsoncoors.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Molson Coors",
+    "url": "https://careers.molsoncoors.com/sitemap.xml"
+   },
+   166
+  ],
+  "tried": "2026-12-23"
+ },
+ "Red Robin": {
+  "site": "redrobin.com",
+  "feed": [
+   "workday",
+   {
+    "host": "redrobin.wd1.myworkdayjobs.com",
+    "tenant": "redrobin",
+    "site": "RedRobin_Careers",
+    "name": "Red Robin"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "VF": {
+  "site": "vfc.com",
+  "feed": [
+   "workday",
+   {
+    "host": "vfc.wd5.myworkdayjobs.com",
+    "tenant": "vfc",
+    "site": "vfc_careers",
+    "name": "VF"
+   },
+   1182
+  ],
+  "tried": "2026-12-23"
+ },
+ "Pax8": {
+  "site": "pax8.com",
+  "feed": [
+   "workday",
+   {
+    "host": "pax8inc.wd12.myworkdayjobs.com",
+    "tenant": "pax8inc",
+    "site": "Pax8Careers",
+    "name": "Pax8"
+   },
+   57
+  ],
+  "tried": "2026-12-23"
+ },
+ "Zayo": {
+  "site": "zayo.com",
+  "feed": [
+   "workday",
+   {
+    "host": "zayo.wd1.myworkdayjobs.com",
+    "tenant": "zayo",
+    "site": "Zayo_Careers",
+    "name": "Zayo"
+   },
+   188
+  ],
+  "tried": "2026-12-23"
+ },
+ "UCHealth": {
+  "site": "uchealth.org",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "Children's Colorado": {
+  "site": "childrenscolorado.org",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "own",
+    "slug": "childrens-colorado",
+    "name": "Children's Hospital Colorado"
+   },
+   313
+  ],
+  "tried": "2026-12-24"
+ },
+ "University of Denver": {
+  "site": "du.edu",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "University of Denver",
+    "url": "https://jobs.du.edu/sitemap.xml"
+   },
+   75
+  ],
+  "tried": "2026-12-23"
+ },
+ "CU Anschutz": {
+  "site": "cuanschutz.edu",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "numbered",
+    "slug": "cu",
+    "name": "CU Anschutz"
+   },
+   40
+  ],
+  "tried": "2026-12-23"
+ },
+ "Rocky Mountain PBS": {
+  "site": "rmpbs.org",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "isolved",
+    "slug": "rmpbs/1177",
+    "name": "Rocky Mountain PBS"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Kroenke Sports": {
+  "site": "kse.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "TeamWork Online"
+ },
+ "Denver Broncos": {
+  "site": "denverbroncos.com",
+  "feed": [
+   "greenhouse",
+   "denverbroncosteamllc",
+   5
+  ],
+  "tried": "2026-12-23"
+ },
+ "Peloton": {
+  "site": "onepeloton.com",
+  "feed": [
+   "greenhouse",
+   "peloton",
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Estee Lauder": {
+  "site": "elcompanies.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Estee Lauder",
+    "url": "https://elchxmprod.jobs.hr.cloud.sap/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Pfizer": {
+  "site": "pfizer.com",
+  "feed": [
+   "workday",
+   {
+    "host": "pfizer.wd1.myworkdayjobs.com",
+    "tenant": "pfizer",
+    "site": "PfizerCareers",
+    "name": "Pfizer"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Goldman Sachs": {
+  "site": "goldmansachs.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "NBA": {
+  "site": "nba.com",
+  "feed": [
+   "workday",
+   {
+    "host": "nba.wd108.myworkdayjobs.com",
+    "tenant": "nba",
+    "site": "nbacareers",
+    "name": "NBA"
+   },
+   45
+  ],
+  "tried": "2026-12-23"
+ },
+ "MLB": {
+  "site": "mlb.com",
+  "feed": [
+   "greenhouse",
+   "majorleaguebaseball",
+   47
+  ],
+  "tried": "2026-12-23"
+ },
+ "NHL": {
+  "site": "nhl.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "TeamWork Online"
+ },
+ "MLS": {
+  "site": "mlssoccer.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "TeamWork Online"
+ },
+ "MSG": {
+  "site": "msgentertainment.com",
+  "feed": [
+   "greenhouse",
+   "newyorkknicks",
+   9
+  ],
+  "tried": "2026-12-23"
+ },
+ "BSE Global": {
+  "site": "bseglobal.net",
+  "feed": [
+   "greenhouse",
+   "bseglobal",
+   33
+  ],
+  "tried": "2026-12-23"
+ },
+ "Conde Nast": {
+  "site": "condenast.com",
+  "feed": [
+   "workday",
+   {
+    "host": "condenast.wd115.myworkdayjobs.com",
+    "tenant": "condenast",
+    "site": "CondeCareers",
+    "name": "Conde Nast"
+   },
+   138
+  ],
+  "tried": "2026-12-23"
+ },
+ "BuzzFeed": {
+  "site": "buzzfeed.com",
+  "feed": [
+   "greenhouse",
+   "buzzfeed",
+   10
+  ],
+  "tried": "2026-12-23"
+ },
+ "New York Times": {
+  "site": "nytco.com",
+  "feed": [
+   "greenhouse",
+   "thenewyorktimes",
+   120
+  ],
+  "tried": "2026-12-23"
+ },
+ "Bloomberg": {
+  "site": "bloomberg.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "avature",
+    "slug": "bloomberg.avature.net/careers",
+    "name": "Bloomberg"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Warner Music": {
+  "site": "wmg.com",
+  "feed": [
+   "workday",
+   {
+    "host": "wmg.wd1.myworkdayjobs.com",
+    "tenant": "wmg",
+    "site": "WMGUS",
+    "name": "Warner Music"
+   },
+   61
+  ],
+  "tried": "2026-12-23"
+ },
+ "Universal Music": {
+  "site": "universalmusic.com",
+  "feed": [
+   "workday",
+   {
+    "host": "umusic.wd5.myworkdayjobs.com",
+    "tenant": "umusic",
+    "site": "UMGUS",
+    "name": "Universal Music"
+   },
+   74
+  ],
+  "tried": "2026-12-23"
+ },
+ "Sony Music": {
+  "site": "sonymusic.com",
+  "feed": [
+   "greenhouse",
+   "sonymusicentertainment",
+   97
+  ],
+  "tried": "2026-12-23"
+ },
+ "Netflix": {
+  "site": "netflix.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "eightfold",
+    "slug": "netflix/netflix.com",
+    "name": "Netflix"
+   },
+   19
+  ],
+  "tried": "2026-12-23"
+ },
+ "Columbia": {
+  "site": "columbia.edu",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Columbia University",
+    "url": "https://opportunities.columbia.edu/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "NYU": {
+  "site": "nyu.edu",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Apple": {
+  "site": "apple.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "apple",
+    "slug": "us",
+    "name": "Apple"
+   },
+   66
+  ],
+  "tried": "2026-12-23"
+ },
+ "Google": {
+  "site": "google.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Google",
+    "url": "https://careers.google.com/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Meta": {
+  "site": "meta.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "Uber": {
+  "site": "uber.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "numbered",
+    "slug": "uber",
+    "name": "Uber"
+   },
+   40
+  ],
+  "tried": "2026-12-23"
+ },
+ "Microsoft": {
+  "site": "microsoft.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Microsoft",
+    "url": "https://apply.careers.microsoft.com/careers/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Clorox": {
+  "site": "thecloroxcompany.com",
+  "feed": [
+   "workday",
+   {
+    "host": "clorox.wd1.myworkdayjobs.com",
+    "tenant": "clorox",
+    "site": "Clorox",
+    "name": "Clorox"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Williams-Sonoma": {
+  "site": "williams-sonomainc.com",
+  "feed": [
+   "oracle",
+   {
+    "host": "ehac.fa.us6",
+    "site": "CX_1",
+    "name": "Williams-Sonoma"
+   },
+   157
+  ],
+  "tried": "2026-12-23"
+ },
+ "Visa": {
+  "site": "visa.com",
+  "feed": [
+   "workday",
+   {
+    "host": "visa.wd5.myworkdayjobs.com",
+    "tenant": "visa",
+    "site": "Visa",
+    "name": "Visa"
+   },
+   998
+  ],
+  "tried": "2026-12-23"
+ },
+ "Cisco": {
+  "site": "cisco.com",
+  "feed": [
+   "workday",
+   {
+    "host": "cisco.wd5.myworkdayjobs.com",
+    "tenant": "cisco",
+    "site": "Cisco_Careers",
+    "name": "Cisco"
+   },
+   1311
+  ],
+  "tried": "2026-12-23"
+ },
+ "Warriors": {
+  "site": "warriors.com",
+  "feed": [
+   "greenhouse",
+   "goldenstate",
+   9
+  ],
+  "tried": "2026-12-23"
+ },
+ "49ers": {
+  "site": "49ers.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "own",
+    "slug": "49ers",
+    "name": "San Francisco 49ers"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Stanford": {
+  "site": "stanford.edu",
+  "feed": [
+   "oracle",
+   {
+    "host": "careersearch.stanford.edu",
+    "site": "CX_1",
+    "name": "Stanford University"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Berkeley": {
+  "site": "berkeley.edu",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "ucal",
+    "slug": "21",
+    "name": "University of California"
+   },
+   50
+  ],
+  "tried": "2026-12-24"
+ },
+ "ADT": {
+  "site": "adt.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "mcloud",
+    "slug": "81e81d0c-0f44-415b-b3da-fc66f862b819",
+    "name": "ADT"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Celsius": {
+  "site": "celsius.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "workable",
+    "slug": "celsius",
+    "name": "Celsius"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Florida Crystals": {
+  "site": "floridacrystals.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Florida Crystals",
+    "url": "https://careers.fcc-asrgroup.com/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "NextEra": {
+  "site": "nexteraenergy.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "NextEra",
+    "url": "https://jobs.nexteraenergy.com/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Chewy": {
+  "site": "chewy.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Chewy",
+    "url": "https://careers.chewy.com/sitemap.xml"
+   },
+   188
+  ],
+  "tried": "2026-12-23"
+ },
+ "NCLH": {
+  "site": "nclhltd.com",
+  "feed": [
+   "workday",
+   {
+    "host": "nclh.wd108.myworkdayjobs.com",
+    "tenant": "nclh",
+    "site": "NCL_Shoreside_Careers",
+    "name": "Norwegian Cruise Line"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "AutoNation": {
+  "site": "autonation.com",
+  "feed": [
+   "workday",
+   {
+    "host": "autonation.wd5.myworkdayjobs.com",
+    "tenant": "autonation",
+    "site": "Careers",
+    "name": "AutoNation"
+   },
+   670
+  ],
+  "tried": "2026-12-23"
+ },
+ "Brightline": {
+  "site": "gobrightline.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "UKG": {
+  "site": "ukg.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "UKG",
+    "url": "https://apply.ukg.com/careers/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Baptist Health SF": {
+  "site": "baptisthealth.net",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Baptist Health South Florida",
+    "url": "https://careers.baptisthealth.net/us/en/sitemap_index.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Cleveland Clinic": {
+  "site": "clevelandclinic.org",
+  "feed": [
+   "workday",
+   {
+    "host": "ccf.wd1.myworkdayjobs.com",
+    "tenant": "ccf",
+    "site": "ClevelandClinicCareers",
+    "name": "Cleveland Clinic"
+   },
+   2323
+  ],
+  "tried": "2026-12-23"
+ },
+ "FAU": {
+  "site": "fau.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "fau.wd1.myworkdayjobs.com",
+    "tenant": "fau",
+    "site": "FAU",
+    "name": "Florida Atlantic University"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Lynn": {
+  "site": "lynn.edu",
+  "feed": [
+   "workday",
+   {
+    "host": "lynn.wd5.myworkdayjobs.com",
+    "tenant": "lynn",
+    "site": "Careers",
+    "name": "Lynn University"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Nova Southeastern": {
+  "site": "nova.edu",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Nova Southeastern University",
+    "url": "https://nsucareers.nova.edu/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "FIU": {
+  "site": "fiu.edu",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "Inside Higher Ed and Chronicle (part of its jobs)"
+ },
+ "Miami Heat": {
+  "site": "heat.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "TeamWork Online"
+ },
+ "Florida Panthers": {
+  "site": "floridapanthers.com",
+  "feed": [
+   "greenhouse",
+   "thefloridapanthers",
+   24
+  ],
+  "tried": "2026-12-23"
+ },
+ "Inter Miami": {
+  "site": "intermiamicf.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "paylocity",
+    "slug": "4ec3259e-b119-41ed-9958-51fba03e38ab",
+    "name": "Inter Miami"
+   },
+   17
+  ],
+  "tried": "2026-12-23"
+ },
+ "WSVN": {
+  "site": "wsvn.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "own",
+    "slug": "wsvn",
+    "name": "WSVN"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "TelevisaUnivision": {
+  "site": "televisaunivision.com",
+  "feed": [
+   "workday",
+   {
+    "host": "univision.wd1.myworkdayjobs.com",
+    "tenant": "univision",
+    "site": "External",
+    "name": "TelevisaUnivision"
+   },
+   89
+  ],
+  "tried": "2026-12-23"
+ },
+ "Zaxbys": {
+  "site": "zaxbys.com",
+  "feed": [
+   "workday",
+   {
+    "host": "zaxbys.wd108.myworkdayjobs.com",
+    "tenant": "zaxbys",
+    "site": "Corporate_Careers",
+    "name": "Zaxbys"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "GoTo Foods": {
+  "site": "gotofoods.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "myjobs",
+    "slug": "gotofoodsjobs",
+    "name": "GoTo Foods"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Primrose Schools": {
+  "site": "primroseschools.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "careerplug",
+    "slug": "primrose-school-corporate",
+    "name": "Primrose Schools"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Sazerac": {
+  "site": "sazerac.com",
+  "feed": null,
+  "tried": "2026-12-23"
+ },
+ "Audacy": {
+  "site": "audacyinc.com",
+  "feed": [
+   "workday",
+   {
+    "host": "audacy.wd503.myworkdayjobs.com",
+    "tenant": "audacy",
+    "site": "Audacy",
+    "name": "Audacy"
+   },
+   123
+  ],
+  "tried": "2026-12-23"
+ },
+ "KPMG": {
+  "site": "kpmg.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "World 50": {
+  "site": "w50.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "rippling",
+    "slug": "world-50-group",
+    "name": "World 50"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Yancey Bros": {
+  "site": "yanceybros.com",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "National Labor Exchange"
+ },
+ "Compass Group": {
+  "site": "compass-usa.com",
+  "feed": [
+   "sitemaps",
+   {
+    "name": "Compass Group",
+    "url": "https://careers.compass-usa.com/sitemap.xml"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Hertz": {
+  "site": "hertz.com",
+  "feed": [
+   "oracle",
+   {
+    "host": "fa-evlf-saasfaprod1.fa.ocs",
+    "site": "CX_1",
+    "name": "Hertz"
+   },
+   195
+  ],
+  "tried": "2026-12-23"
+ },
+ "WABE": {
+  "site": "wabe.org",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "adp",
+    "slug": "38e04c68-75d7-44ea-b1e2-80f4c88b4300",
+    "name": "WABE"
+   },
+   3
+  ],
+  "tried": "2026-12-23"
+ },
+ "Overtime": {
+  "site": "overtime.tv",
+  "feed": null,
+  "tried": "2026-12-23",
+  "via": "TeamWork Online"
+ },
+ "Learfield": {
+  "site": "learfield.com",
+  "feed": [
+   "workday",
+   {
+    "host": "learfield.wd5.myworkdayjobs.com",
+    "tenant": "learfield",
+    "site": "Learfield",
+    "name": "Learfield"
+   },
+   52
+  ],
+  "tried": "2026-12-23"
+ },
+ "Legends Global": {
+  "site": "legendsglobal.com",
+  "feed": [
+   "workday",
+   {
+    "host": "asmglobal.wd1.myworkdayjobs.com",
+    "tenant": "asmglobal",
+    "site": "careers",
+    "name": "Legends Global"
+   },
+   1469
+  ],
+  "tried": "2026-12-23"
+ },
+ "Opus Agency": {
+  "site": "opusagency.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "jobvite",
+    "slug": "theopusgroup",
+    "name": "Opus Agency"
+   },
+   21
+  ],
+  "tried": "2026-12-23"
+ },
+ "Pinnacle Live": {
+  "site": "pinnaclelive.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "jobvite",
+    "slug": "pinnaclelive",
+    "name": "Pinnacle Live"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Czarnowski": {
+  "site": "czarnowski.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "ukg",
+    "slug": "recruiting2.ultipro.com/CZA1000/JobBoard/f53d79b7-080a-6c0c-9232-70b51fc4967e",
+    "name": "Czarnowski"
+   },
+   22
+  ],
+  "tried": "2026-12-23"
+ },
+ "Gaia": {
+  "site": "gaia.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "own",
+    "slug": "gaia",
+    "name": "Gaia"
+   },
+   9
+  ],
+  "tried": "2026-12-23"
+ },
+ "Outside": {
+  "site": "outsideinc.com",
+  "feed": [
+   "greenhouse",
+   "outside",
+   9
+  ],
+  "tried": "2026-12-23"
+ },
+ "Burson": {
+  "site": "bursonglobal.com",
+  "feed": [
+   "greenhouse",
+   "bursonglobalcareers",
+   180
+  ],
+  "tried": "2026-12-23"
+ },
+ "McClatchy": {
+  "site": "mcclatchy.com",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "ukg",
+    "slug": "mcclatchy.rec.pro.ukg.net/MCC1008MCLTC/JobBoard/ff11d963-22db-4278-a2b7-709f3b882262",
+    "name": "McClatchy"
+   },
+   100
+  ],
+  "tried": "2026-12-23"
+ },
+ "Hindu American Foundation": {
+  "site": "",
+  "feed": [
+   "small_boards",
+   {
+    "kind": "bamboohr",
+    "slug": "hafsite",
+    "name": "Hindu American Foundation"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Dycom": {
+  "site": "",
+  "feed": [
+   "news_feeds",
+   {
+    "kind": "rss",
+    "host": "dycomind.jobs.hr.cloud.sap",
+    "name": "Dycom"
+   },
+   1
+  ],
+  "tried": "2026-12-23"
+ },
+ "Omnicom": {
+  "site": "omc.com",
+  "feed": [
+   "greenhouse",
+   "omccorp",
+   13
+  ],
+  "tried": "2026-12-23"
+ },
+ "The Free Press (Paramount)": {
+  "site": "thefp.com",
+  "feed": [
+   "lever",
+   "thefp",
+   3
+  ],
+  "tried": "2026-12-23"
+ },
+ "MLB Network": {
+  "site": "job-boards.greenhouse.io/mlbnetwork",
+  "feed": [
+   "greenhouse",
+   "mlbnetwork",
+   5
+  ],
+  "tried": "2026-12-23"
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "_about": "Copy to profile.json (or run `python3 setup.py`) with your own details. profile.json is gitignored.",
+  "name": "Your Name",
+  "home_city": "Your City",
+  "home_state": "ST",
+  "portfolio_url": "https://your-site.example",
+  "target_roles": ["Video Producer", "Video Editor", "Creative Producer"],
+  "salary_floor": 70000,
+  "resume_path": "",
+  "tracker_url": ""
+}

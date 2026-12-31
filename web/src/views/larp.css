@@ -1,0 +1,173 @@
+/* LARP Station's own styles: a late-1990s financial terminal. Black glass, amber type, blue title strips, and
+   red, green, yellow and white for meaning. Everything hangs off the root class .lt, so nothing here leaks into
+   the other programs, and none of the old .larp rules in index.css apply any more.
+   Order: 1 the root and palette, 2 the bars above the grid, 3 the grid and its panels, 4 tables and lists,
+   5 the drawings, 6 the tape and help, 7 phones, 8 less motion. */
+
+/* ---------- 1. Root and palette ---------- */
+.lt { --a: #ff9e1b; --dim: #7a4c0c; --line: #33240c; --b: #5aa9ff; --g: #3fe06c; --r: #ff4a3d; --w: #f2f2f2; --y: #ffe14a; --strip: #0b1f45; --holo: #35e04a;
+  position: relative; display: flex; flex-direction: column; height: 100%; min-height: 560px; overflow: hidden; background: #000; color: var(--a);
+  font-family: var(--font-title); font-size: 15px; line-height: 1; text-transform: uppercase; outline: none; }
+.lt button { appearance: none; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; text-transform: inherit; box-sizing: border-box; }
+.lt button:disabled { cursor: var(--arrow); } .lt button:focus-visible, .lt input:focus-visible { outline: 1px dotted var(--w); outline-offset: -1px; }
+.lt small { font-size: inherit; color: var(--dim); } .lt b { font-weight: 400; }
+/* The meaning colours. They work on any text in the program. */
+.lt .up { color: var(--g); } .lt .down { color: var(--r); } .lt .warn { color: var(--y); } .lt .info { color: var(--b); } .lt .w { color: var(--w); } .lt .dim { color: var(--dim); } .lt .r { text-align: right; }
+
+/* Thin dark scrollbars, in place of the page's chunky grey 1997 ones (for browsers that ignore scrollbar-color). */
+.lt ::-webkit-scrollbar { width: 6px; height: 6px; } .lt ::-webkit-scrollbar-track, .lt ::-webkit-scrollbar-corner { background: #000; }
+.lt ::-webkit-scrollbar-thumb { background: var(--dim); border: 0; box-shadow: none; } .lt ::-webkit-scrollbar-button:single-button { display: none; }
+
+/* ---------- 2. The bars above the grid ---------- */
+.lt > header { flex: none; display: flex; gap: 10px; align-items: center; padding: 1px 6px; white-space: nowrap; overflow: hidden; border-bottom: 1px solid var(--line); }
+.lt > header > b { padding: 1px 8px; background: var(--a); color: #000; font-size: 20px; letter-spacing: .06em; }
+.lt > header > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lt > header time { color: var(--w); } .lt > header em { font-style: normal; color: #4a130e; } .lt > header em.on { color: var(--r); }
+.lt-alert { padding: 1px 8px !important; background: #0a2a12 !important; color: var(--g) !important; }
+.lt-alert.d4, .lt-alert.d3 { background: #3b2e00 !important; color: var(--y) !important; }
+.lt-alert.d2, .lt-alert.d1 { background: #5a0e08 !important; color: #fff !important; animation: lt-blink 1s steps(2) infinite; }
+
+/* The command line. Yellow is what you typed; the answer sits to its right, and matches drop down underneath. */
+.lt-cmd { flex: none; position: relative; display: flex; align-items: center; gap: 6px; padding: 0 6px; border-bottom: 1px solid var(--a); background: #0d0900; }
+.lt-cmd label { color: var(--y); font-size: 22px; }
+.lt-cmd input { flex: 0 1 34ch; min-width: 12ch; height: 26px; padding: 0; border: 0; background: none; color: var(--y); font: inherit; font-size: 22px; text-transform: uppercase; caret-color: var(--y); cursor: var(--ibeam); }
+.lt-cmd input::placeholder { color: var(--dim); font-size: 15px; }
+.lt-cmd .go { padding: 1px 8px; background: #0b5c22; color: #fff; white-space: nowrap; }
+.lt-cmd output { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); }
+.lt-sug { position: absolute; left: 0; top: 100%; z-index: 5; width: min(640px, 100%); margin: 0; padding: 0; list-style: none; background: #000; border: 1px solid var(--a); box-shadow: 6px 6px 0 #000a; }
+.lt-sug button { display: grid; grid-template-columns: 7ch 5ch minmax(0, 1fr); gap: 8px; width: 100%; padding: 2px 6px; white-space: nowrap; }
+.lt-sug button span { overflow: hidden; text-overflow: ellipsis; color: var(--w); } .lt-sug b { color: var(--y); } .lt-sug .sel { background: var(--strip); }
+
+/* The function keys: grey caps with a yellow key name, and green, red and yellow ones for help, trouble and freeze. */
+.lt-keys { flex: none; display: flex; gap: 2px; padding: 2px; overflow-x: auto; scrollbar-width: none; }
+.lt-keys button { flex: 1; padding: 1px 6px; background: #2b2b2b; color: #fff; white-space: nowrap; text-align: center; } .lt-keys button b { color: var(--y); }
+.lt-keys button:hover { background: #444; } .lt-keys .g { background: #0b5c22; } .lt-keys .r { background: #8a1208; } .lt-keys .y { background: #6b5200; }
+
+/* The index strip: the headline figures, side by side like market indices. */
+.lt-idx { flex: none; display: flex; border-block: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.lt-idx button { flex: 1; display: flex; gap: 6px; align-items: baseline; justify-content: center; padding: 1px 6px; border-right: 1px solid var(--line); white-space: nowrap; }
+.lt-idx button b { font-size: 20px; color: var(--w); } .lt-idx button:not(:disabled):hover { background: #1c1200; }
+
+/* ---------- 3. The grid and its panels ---------- */
+/* Twelve columns, five rows. The names are the panel ids in larp.tsx. If the window is too short, the grid scrolls. */
+.lt-grid { flex: 1; min-height: 0; overflow: auto; display: grid; gap: 2px; padding: 2px; scrollbar-color: var(--dim) #000; scrollbar-width: thin;
+  grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(186px, 1.6fr) minmax(104px, 1fr) minmax(110px, 1.25fr) minmax(110px, 1.25fr) minmax(80px, .8fr);
+  grid-template-areas: "agnt agnt agnt agnt empl empl empl empl empl news news news" "net net net net hstl hstl hstl mrgn mrgn news news news" "term term term burn burn burn race race glb glb glb glb" "term term term flow flow rtg rtg rdr glb glb glb glb" "mem mem feed feed qnt qnt qnt cal cal cal rep rep"; }
+.lt-pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.lt-pane.lit { border-color: #fff; box-shadow: 0 0 0 1px #fff inset; }
+.lt-pane > h3 { flex: none; display: flex; gap: 6px; align-items: center; margin: 0; padding: 0 4px 0 0; background: var(--strip); color: #fff; font-size: inherit; font-weight: 400; white-space: nowrap; overflow: hidden; }
+.lt-pane > h3 > b { flex: none; min-width: 2.4ch; padding: 1px 3px; background: var(--a); color: #000; text-align: center; } .lt-pane > h3 > i { flex: none; font-style: normal; color: var(--y); }
+.lt-pane > h3 > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .lt-pane > h3 > em { flex: none; font-style: normal; color: var(--y); }
+.lt-pane > :not(h3) { flex: 1; min-height: 0; }
+.lt-pane p { margin: 0; padding: 4px 6px; color: var(--dim); }
+
+/* ---------- 4. Tables and lists ---------- */
+/* One table: a scrolling stack of rows that share the column widths set on it (--c, or --m on a phone). */
+.lt-t { overflow-y: auto; scrollbar-color: var(--dim) #000; scrollbar-width: thin; }
+.lt-t > button, .lt-hd { display: grid; grid-template-columns: var(--c); gap: 0 6px; align-items: center; width: 100%; padding: 0 4px; white-space: nowrap; }
+.lt-t > button > *, .lt-hd > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lt-t > button > b { color: var(--y); } .lt-t > button > b.down { color: var(--r); }
+.lt-t > button:not(:disabled):hover { background: #2a1a00; } .lt-t > button:not(:disabled):hover > * { color: #fff; }
+.lt-hd { position: sticky; top: 0; z-index: 1; background: #000; color: var(--b); border-bottom: 1px solid var(--line); }
+.lt .lt-face { width: 13px; height: 13px; border-width: 1px; border-color: var(--dim); }   /* small enough that all ten agents fit without scrolling */
+.lt-bar { display: inline-block; vertical-align: middle; width: 100%; height: 7px; background: #1a1206; } .lt-bar u { display: block; height: 100%; background: var(--a); }
+.lt-bar u.up { background: var(--g); } .lt-bar u.down { background: var(--r); } .lt-bar u.info { background: var(--b); }
+/* The burn panel: facts on the left, who spent it on the right. */
+.lt-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px; } .lt-split > * { min-height: 0; }
+.lt-kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 8px; margin: 0; padding: 2px 4px; align-content: start; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--dim) #000; white-space: nowrap; }
+.lt-kv dt { color: var(--b); } .lt-kv dd { margin: 0; color: var(--w); overflow: hidden; text-overflow: ellipsis; } .lt-kv .lt-bar { width: 6ch; }
+/* Feeds: a wall of lamps, then the sites that are resting after failing. */
+.lt-feeds { display: flex; flex-direction: column; } .lt-feeds .lt-t { flex: 1; min-height: 0; }
+.lt-lamps { flex: none; display: grid; grid-template-columns: repeat(auto-fill, 7px); gap: 2px; padding: 4px; max-height: 50%; overflow: hidden; }
+.lt-lamps i { height: 7px; background: var(--g); } .lt-lamps i.look { background: var(--dim); } .lt-lamps i.bad { background: var(--r); animation: lt-blink 1s steps(2) infinite; }
+/* The raw log: a cyberpunk-anime console inside the amber terminal. Green phosphor type with a glow, a status bar on top,
+   corner brackets, real names and times running down the right edge, and a soft bar of light sweeping down.
+   VT323 has no Japanese, so this panel names the Japanese fonts computers already have and falls back to any monospace. */
+.lt-gits { --p: #4dffa8; --pd: #1c7a52; --pc: #8ff3ff; position: relative; display: flex; flex-direction: column; overflow: hidden; color: var(--p); text-transform: none;
+  font-family: "Osaka-Mono", "MS Gothic", "Noto Sans Mono CJK JP", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", monospace; font-size: 11.5px; line-height: 1.35;
+  background: linear-gradient(#04130c, #000 40%), #000; text-shadow: 0 0 5px #4dffa877; }
+.lt-gits::before, .lt-gits::after { content: ""; position: absolute; z-index: 2; width: 12px; height: 12px; border: 1px solid var(--pc); pointer-events: none; }
+.lt-gits::before { left: 2px; bottom: 2px; border-width: 0 0 1px 1px; } .lt-gits::after { right: 2px; bottom: 2px; border-width: 0 1px 1px 0; }
+.lt-gits .hud { flex: none; display: flex; gap: 10px; align-items: center; padding: 1px 6px; border-bottom: 1px solid var(--pd); color: var(--pc); white-space: nowrap; overflow: hidden; }
+.lt-gits .hud b { padding: 0 5px; background: var(--p); color: #000; text-shadow: none; letter-spacing: .2em; } .lt-gits .hud span:nth-child(2) { flex: 1; }
+.lt-gits .hud i { display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 50%; background: var(--p); box-shadow: 0 0 6px var(--p); animation: lt-blink 1.2s steps(2) infinite; }
+.lt-term { flex: 1; min-height: 0; margin: 0; padding: 2px 26px 2px 5px; list-style: none; overflow-y: auto; scrollbar-color: var(--pd) #000; scrollbar-width: thin; }
+.lt-term li { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--p); } .lt-term li:hover { background: #0b3a26; color: #fff; }
+.lt-term li u { margin-right: 6px; text-decoration: none; color: var(--pd); text-shadow: none; } .lt-term li i { margin-left: 3px; font-style: normal; animation: lt-blink 1s steps(2) infinite; }
+.lt .lt-term li.dim { color: var(--pd); text-shadow: none; } .lt .lt-term li.info { color: var(--pc); } .lt .lt-term li.w { color: #fff; }
+.lt-term li:nth-child(2) { animation: lt-type .9s steps(30) 1; }   /* the newest line types itself in when the program opens */
+.lt-gits .rain { position: absolute; top: 18px; right: 8px; bottom: 0; display: flex; gap: 1px; overflow: hidden; pointer-events: none; opacity: .5; mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.lt-gits .rain p { margin: 0; padding: 0; writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; font-size: 9px; line-height: 1; letter-spacing: 1px; color: var(--p); animation: lt-rain 30s linear infinite; }
+.lt-gits .bar { position: absolute; left: 0; right: 0; top: 0; height: 28px; pointer-events: none; background: linear-gradient(transparent, #4dffa81f, transparent); animation: lt-sweep 6s linear infinite; }
+.lt-dump { overflow: hidden; } .lt-dump pre { margin: 0; padding: 0 5px; font: inherit; font-size: 13px; color: var(--dim); text-transform: none; animation: lt-roll 40s linear infinite; }
+
+/* ---------- 5. The drawings ---------- */
+.lt-net, .lt-radar, .lt-city { display: block; width: 100%; height: 100%; padding: 2px; }
+.lt-net text { font-size: 7px; fill: var(--a); } .lt-net text.big { font-size: 9px; fill: var(--w); } .lt-net text.hub { font-size: 7.5px; fill: #fff; }
+.lt-net .node, .lt-radar .blip, .lt-city .tower { cursor: var(--hand); } .lt-net .node:hover text, .lt-radar .blip:hover { fill: #fff; }
+.lt-radar .blip { animation: lt-blink 2s steps(2) infinite; } .lt-radar .sweep { transform-origin: 50px 50px; animation: lt-spin 6s linear infinite; }
+/* Motion that says something: the PC pulses, chart bars grow in when the program opens, a figure flashes when it changes, and panels switch on one after another. */
+.lt-net .ping { transform-box: fill-box; transform-origin: center; animation: lt-ping 2s ease-out infinite; }
+.lt-chart .grow { transform-box: fill-box; transform-origin: bottom; animation: lt-rise .5s ease-out both; }
+.lt-idx .tick { padding: 0 3px; animation: lt-flash .7s ease-out; }
+/* The switch-on only brightens a panel; it never hides one, so a page that is not animating yet (a background tab) still shows everything. */
+.lt-pane { animation: lt-on .45s ease-out; animation-delay: calc(var(--n, 0) * 40ms); }
+.lt-chart { display: flex; flex-direction: column; } .lt-chart p { flex: none; padding: 1px 5px; color: var(--b); white-space: nowrap; overflow: hidden; } .lt-chart p b { color: var(--w); margin-right: 6px; }
+.lt-chart > svg:not(.lt-ecg) { flex: 1; min-height: 0; width: 100%; padding: 0 3px; } .lt-ecg { flex: none; display: block; width: 100%; height: 22px; border-top: 1px solid var(--line); }
+.lt-ecg .beat { stroke-dasharray: 100; animation: lt-beat 4s linear infinite; }
+/* The hologram is the one green thing on the amber terminal: glowing wire towers and a scan line that sweeps down it. */
+.lt-city { background: radial-gradient(ellipse at 50% 70%, #06240b, #000 70%); filter: drop-shadow(0 0 2px #35e04a99); animation: lt-glow 3.2s ease-in-out infinite; }
+.lt-city .rise { animation: lt-rise .9s cubic-bezier(.2, .9, .3, 1.2) both; }
+.lt-city .tower { stroke: var(--holo); } .lt-city .tower.hot { stroke: #fff; } .lt-city .tower:hover { stroke: var(--y); }
+.lt-city .tower .lamp { fill: #fff; } .lt-city .lamp { animation: lt-blink 1.6s steps(2) infinite; } .lt-city .tower:hover .lamp { fill: var(--y); }
+.lt-city .orbit { animation: lt-orbit 3s linear infinite; }
+/* The fake air traffic: amber aircraft so they stand apart from the green buildings; white when that agent is working. */
+.lt-city .plane { cursor: var(--hand); fill: var(--a); stroke: var(--a); } .lt-city .plane.on, .lt-city .plane:hover { fill: #fff; stroke: #fff; }
+.lt-city .plane text { font-size: 3.4px; stroke: none; } .lt-city .plane .lamp { fill: var(--r); }
+.lt-city .scan { animation: lt-scan 5s linear infinite; }
+
+/* ---------- 6. The tape and the help card ---------- */
+.lt > footer { flex: none; overflow: hidden; border-top: 1px solid var(--a); background: #0d0900; }
+.lt-tape span { display: inline-flex; gap: 28px; padding: 2px 0; white-space: nowrap; animation: lt-tape 150s linear infinite; } .lt-tape b { color: var(--a); } .lt-tape:hover span { animation-play-state: paused; }
+.lt-help { position: absolute; inset: 84px 6% auto; z-index: 6; max-height: calc(100% - 120px); overflow: auto; padding: 0 10px 8px; background: #000; border: 2px solid var(--a); box-shadow: 8px 8px 0 #000c; scrollbar-color: var(--dim) #000; }
+.lt-help h4 { position: sticky; top: 0; display: flex; justify-content: space-between; margin: 0 -10px 6px; padding: 2px 8px; background: var(--a); color: #000; font-size: 20px; font-weight: 400; } .lt-help h4 button { color: #000; }
+.lt-help h5 { margin: 6px 0 2px; color: var(--b); font-size: inherit; font-weight: 400; border-bottom: 1px solid var(--line); }
+.lt-help p { margin: 2px 0; line-height: 1.1; color: var(--a); } .lt-help p b { display: inline-block; min-width: 7ch; color: var(--y); }
+.lt-help > div { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 0 16px; } .lt-help > p:last-child { margin-top: 8px; color: var(--dim); }
+
+@keyframes lt-orbit { to { stroke-dashoffset: -55; } }
+@keyframes lt-rain { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+@keyframes lt-sweep { from { transform: translateY(-30px); } to { transform: translateY(340px); } }
+@keyframes lt-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes lt-spin { to { transform: rotate(360deg); } }
+@keyframes lt-rise { from { transform: scaleY(0); } }
+@keyframes lt-flash { from { background: var(--w); color: #000; } }
+@keyframes lt-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes lt-on { from { filter: brightness(3); border-color: #fff; } }
+@keyframes lt-glow { 50% { filter: drop-shadow(0 0 5px #35e04acc); } }
+@keyframes lt-blink { 50% { opacity: .25; } }
+@keyframes lt-tape { to { transform: translateX(-50%); } }
+@keyframes lt-roll { to { transform: translateY(-50%); } }
+@keyframes lt-beat { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes lt-scan { from { transform: translateY(19px); } to { transform: translateY(97px); } }
+
+/* ---------- 7. Phones: one column, the things that need Drew first, each panel its own height ---------- */
+@media (max-width: 900px) {
+  .lt { height: auto; overflow: visible; font-size: 16px; }
+  .lt > header { flex-wrap: wrap; white-space: normal; gap: 4px 10px; } .lt > header time { display: none; } .lt > header > span { flex-basis: 100%; order: 9; }
+  .lt-cmd { flex-wrap: wrap; } .lt-cmd input { flex: 1; } .lt-cmd output { flex-basis: 100%; white-space: normal; padding-bottom: 3px; }
+  .lt-keys, .lt-idx { flex-wrap: wrap; } .lt-keys button { padding: 6px; } .lt-idx button { flex: 1 0 30%; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  .lt-grid { overflow: visible; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto;
+    grid-template-areas: "mrgn" "agnt" "empl" "news" "cal" "burn" "flow" "net" "hstl" "term" "race" "rtg" "feed" "qnt" "rep" "rdr" "glb" "mem"; }
+  .lt-pane { max-height: 320px; } .lt-pane > h3 { padding-block: 2px; }
+  .lt-t > button, .lt-hd { grid-template-columns: var(--m, var(--c)); padding-block: 3px; } .lt .x { display: none; }
+  .lt-split { grid-template-columns: minmax(0, 1fr); } .lt-kv { overflow: visible; }
+  .lt-pane[data-n="4"] { height: 200px; } .lt-pane[data-n="5"] { height: 170px; } .lt-pane[data-n="7"] { height: 300px; } .lt-pane[data-n="10"] { height: 300px; } .lt-pane[data-n="13"] { height: 280px; } .lt-pane[data-n="14"] { height: 130px; }
+  .lt-lamps { max-height: none; } .lt-help { position: fixed; inset: 8px; max-height: none; } .lt-help > div { grid-template-columns: 1fr; }
+}
+
+/* ---------- 8. Less motion: "Freeze" (F10) pauses everything, and people who ask for less motion never get the packets ---------- */
+.lt.frozen *, .lt.frozen *::before { animation-play-state: paused !important; } .lt.frozen .pkt { display: none; }
+/* One-off entrances are dropped while frozen, not paused: paused at their first frame they would leave a bar or a panel invisible. */
+.lt.frozen .lt-pane, .lt.frozen .grow, .lt.frozen .rise, .lt.frozen .tick, .lt.frozen .lt-term li { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .lt .pkt, .lt-city .scan { display: none; } .lt-tape span, .lt-dump pre, .lt-ecg .beat, .lt-alert, .lt-radar .blip, .lt-radar .sweep, .lt-net .ping, .lt-city, .lt-city .orbit, .lt-city .lamp, .lt-gits .rain p, .lt-gits .bar, .lt-gits .hud i, .lt-term li, .lt-city .rise, .lt-chart .grow, .lt-pane, .lt-idx .tick, .lt-lamps i.bad, .lt-term li i { animation: none !important; } .lt-ecg .beat { stroke-dasharray: none; } }

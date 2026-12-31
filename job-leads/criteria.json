@@ -1,0 +1,2569 @@
+{
+ "_about": "Single source of truth for the job search numbers. Read by job_leads.py (cheap pre-filter on Fedora) and by the job-search skill (AI scoring). Change a number here and both follow. Set from the user's instructions on 2026-11-30; lanes, floors and age changed 2026-12-23 to match Rules & Facts in Notion.",
+ "lanes": {
+  "creative": {
+   "_about": "First priority: hands-on shooting, editing, producing, photo, drone. Senior roles are fine when they have no direct reports.",
+   "floor": 65000,
+   "drop_if_years_required_at_least": 8,
+   "title_any": [
+    "video",
+    "videograph",
+    "\\beditor",
+    "post.?production",
+    "multimedia",
+    "photograph",
+    "cinematograph",
+    "content producer",
+    "creative producer",
+    "\\bproducer\\b",
+    "\\bdrone (?:pilot|operator|video|photo|cinema)",
+    "uas pilot",
+    "media production"
+   ],
+   "title_none": [
+    "director",
+    "head of",
+    "executive",
+    "newscast",
+    "news",
+    "investigative",
+    "apac",
+    "emea",
+    "\\bvp\\b",
+    "motion",
+    "animat",
+    "paid social",
+    "ugc",
+    "host\\b",
+    "intern\\b",
+    "software",
+    "engineer",
+    "copy ?editor",
+    "managing editor",
+    "news editor",
+    "podcast host",
+    "game",
+    "3d",
+    "part.{0,3}time",
+    "[-–(] ?pt\\b",
+    "automotive",
+    "lot attendant",
+    "aerospace",
+    "mortgage",
+    "banking",
+    "insurance",
+    "anchor",
+    "multimedia journalist",
+    "\\bmmj\\b",
+    "adjunct",
+    "instructor",
+    "student",
+    "on.?call",
+    "sales",
+    "product manager",
+    "media buyer",
+    "talent community",
+    "dedrone", "freelance", "\\btemp\\b", "temporary", "assignment", "booking", "\\bbooker\\b", "reporter", "journalist", "\\bdesk\\b", "web (?:content )?producer", "editorial", "writer", "technical editor", "graphics editor", "deals editor", "senior editor", "washington editor", "audience", "team lead", "vice president", "o(?:ph|p)thalmic", "nuclear", "\\bqa\\b", "\\bcnn\\b", "cbs mornings", "dateline", "noticias", "telemundo", "capitol hill", "crime stories", "\\btoday\\b", "sunday briefing"
+   ]
+  },
+  "av": {
+   "_about": "Second priority: production-side AV (event, studio and media tech, live events). No IT or help desk (the user, 2026-12-20).",
+   "floor": 65000,
+   "drop_if_years_required_at_least": 8,
+   "title_any": [
+    "av technician",
+    "a/v",
+    "audio.?visual",
+    "broadcast technician",
+    "studio technician",
+    "media technician",
+    "event technician",
+    "live event",
+    "production technician$",
+    "camera operator"
+   ],
+   "title_none": [
+    "director",
+    "head of",
+    "manager",
+    "apac",
+    "emea",
+    "intern\\b",
+    "sales",
+    "help ?desk",
+    "service ?desk",
+    "software",
+    "nurse",
+    "part.{0,3}time",
+    "[-–(] ?pt\\b",
+    "automotive",
+    "lot attendant",
+    "aerospace",
+    "mortgage",
+    "banking",
+    "insurance",
+    "anchor",
+    "multimedia journalist",
+    "\\bmmj\\b",
+    "adjunct",
+    "instructor",
+    "student",
+    "on.?call",
+    "product manager",
+    "media buyer",
+    "talent community",
+    "dedrone", "install", "programmer", "integration", "design", "\\bpoe\\b", "freelance", "\\btemp\\b", "temporary"
+   ]
+  }
+ },
+ "locations": {
+  "_about": "local = drivable from Hometown, GA. remote = US remote (the word remote, or a location that is only a country name). Any other US location means moving: kept only when the published pay range reaches relocation_floor (the user, 2026-11-30: will move out of state, but only for good money). 70000 is the lowest city floor (Las Vegas); the AI step applies each city's own floor. Outside the US is dropped.",
+  "local": [
+   "hometown",
+   "canton, ga",
+   "kennesaw",
+   "marietta",
+   "acworth",
+   "alpharetta",
+   "roswell",
+   "cumming",
+   "milton, ga",
+   "sandy springs",
+   "dunwoody",
+   "smyrna",
+   "atlanta",
+   "duluth",
+   "norcross",
+   "peachtree corners",
+   "johns creek",
+   "cartersville",
+   "chamblee",
+   "brookhaven",
+   "decatur, ga",
+   "east point",
+   "georgia"
+  ],
+  "relocation_floor": 75000,
+    "costly_floor": 95000,
+    "costly": [",\\s*ca\\b", "california", "los angeles", "burbank", "san diego", ",\\s*ma\\b", "\\bma \\d{5}", "massachusetts", "\\bboston\\b", "seattle", "bellevue", "hawaii", "honolulu"],
+    "_costly_about": "Expensive places outside the user's approved cities. Rules & Facts says 'at least $75k, higher where living costs more'; 95000 matches his floor for the DC area and South Florida (set 2026-12-23).",
+  "no_move": [
+   "texas",
+   ",\\s*tx\\b", "\\b(?:houston|dallas|austin|san antonio|fort worth|plano|irving|frisco|el paso)\\b",
+   "philadelphia",
+   "tempe, a",
+   "(?<!costa )(?<!la )mesa, a"
+  ],
+  "_no_move_about": "Places the user will not move to (confirmed 2026-11-30). Only blocks jobs that need a move; a remote job at a Texas company is still fine. Tempe and Mesa: no (the user, 2026-12-20).",
+  "remote_words": [
+   "remote",
+   "anywhere",
+   "distributed",
+   "work from home",
+   "^(united states|united states of america|usa|us)$"
+  ],
+  "not_us": [
+   "canada only",
+   "emea",
+   "europe",
+   "united kingdom",
+   "\\buk\\b",
+   "india",
+   "latam",
+   "apac",
+   "australia",
+   "germany",
+   "ireland",
+   "philippines",
+   "mexico",
+   "brazil",
+   "poland",
+   "spain",
+   "france",
+   "netherlands",
+   "singapore",
+   "japan",
+   "toronto",
+   "bahrain",
+   "hawar",
+   "hong kong",
+   "malaysia"
+  ],
+  "city_areas": {
+   "Las Vegas": [
+    70000,
+    [
+     "las vegas",
+     "henderson, n",
+     "paradise, n"
+    ]
+   ],
+   "DC area": [
+    95000,
+    [
+     "washington,? d",
+     "district of columbia",
+     "arlington, v",
+     "alexandria, v",
+     "mclean",
+     "reston",
+     "tysons",
+     "fairfax",
+     "herndon",
+     "chantilly",
+     "falls church",
+     "vienna, v",
+     "ashburn",
+     "bethesda",
+     "silver spring",
+     "rockville",
+     "gaithersburg",
+     "chevy chase",
+     "college park, m",
+     "national harbor"
+    ]
+   ],
+   "Phoenix / Scottsdale": [
+    75000,
+    [
+     "phoenix",
+     "scottsdale"
+    ]
+   ],
+   "Tampa Bay": [
+    75000,
+    [
+     "tampa",
+     "st\\.? pete",
+     "saint petersburg, f",
+     "clearwater"
+    ]
+   ],
+   "Denver": [
+    80000,
+    [
+     "denver"
+    ]
+   ],
+   "New York City": [
+    125000,
+    [
+     "new york, n",
+     "new york city",
+     "^new york$",
+     "new york, united",
+     "\\bnyc\\b",
+     "manhattan",
+     "brooklyn",
+     "queens, n",
+     "bronx",
+     "long island city"
+    ]
+   ],
+   "SF Bay Area": [
+    110000,
+    [
+     "san francisco",
+     "oakland, c",
+     "san jose, c"
+    ]
+   ],
+   "South Florida": [
+    95000,
+    [
+     "miami",
+     "fort lauderdale",
+     "boca raton",
+     "delray",
+     "palm beach",
+     "boynton",
+     "hollywood, f"
+    ]
+   ]
+  },
+  "_city_areas_about": "the user's approved cities, each with its own pay floor and the place names employers use for it (Rules & Facts, 2026-12-20). Kept even when pay isn't published. Replaces move_cities."
+ },
+ "limits": {
+  "_about": "max_leads caps the inbox so one AI run stays small. A posting leaves the inbox once it is this many days old.",
+  "max_leads": 40,
+  "max_age_days": 30
+ },
+ "sources": {
+  "_about": "Employer job boards with free public feeds. Seeded 2026-11-30 from employers already in the Notion tracker. Add video and AV employers here as you find them: the name is the bit of the careers URL shown in each example.",
+  "greenhouse": [
+   "carta",
+   "extrahopnetworks",
+   "pulumicorporation",
+   "qualtrics",
+   "smartsheet",
+   "stackline",
+   "uberfreight",
+   "yoodliinc",
+   "playonsports",
+   "tegnainc",
+   "scoutmotors",
+   "spotme",
+   "huntress",
+   "lumahealth",
+   "misfitsmarket",
+   "monumentalsports",
+   "southernpovertylawcenter",
+   "straightarrownews",
+   "chainguard",
+   "koboldmetals",
+   "careaccess",
+   "later",
+   "flyzipline",
+   "airbnb",
+   "stripe",
+   "figma",
+   "dropbox",
+   "pinterest",
+   "reddit",
+   "discord",
+   "squarespace",
+   "airtable",
+   "asana",
+   "gusto",
+   "brex",
+   "mercury",
+   "chime",
+   "sofi",
+   "robinhood",
+   "coinbase",
+   "affirm",
+   "databricks",
+   "datadog",
+   "mongodb",
+   "elastic",
+   "twilio",
+   "okta",
+   "cloudflare",
+   "intercom",
+   "mixpanel",
+   "braze",
+   "klaviyo",
+   "attentive",
+   "yotpo",
+   "instacart",
+   "lyft",
+   "waymo",
+   "nuro",
+   "lucidmotors",
+   "spacex",
+   "relativity",
+   "andurilindustries",
+   "archer",
+   "rocketlab",
+   "astranis",
+   "planetlabs",
+   "peloton",
+   "oura",
+   "calm",
+   "modernhealth",
+   "betterhelp",
+   "talkspace",
+   "oscar",
+   "ginkgobioworks",
+   "flatironhealth",
+   "buzzfeed",
+   "voxmedia",
+   "axios",
+   "hearst",
+   "roku",
+   "descript",
+   "heygen",
+   "storyblocks",
+   "khanacademy",
+   "duolingo",
+   "fanduel",
+   "prizepicks",
+   "underdog",
+   "hudl",
+   "liquiddeath",
+   "olipop",
+   "monsterenergy",
+   "glossier",
+   "everlane",
+   "harrys",
+   "bombas",
+   "gymshark",
+   "aloyoga",
+   "fashionnova",
+   "stitchfix",
+   "stockx",
+   "faire",
+   "salesloft",
+   "calendly",
+   "onetrust",
+   "rubrik",
+   "vaynermedia",
+   "monks",
+   "movableink",
+   "rga",
+   "akqa",
+   "dept",
+   "golin",
+   "codeandtheory",
+   "swoogo",
+   "seatgeek",
+   "axs",
+   "sphereentertainment",
+   "a24",
+   "crunchyroll",
+   "fubotv",
+   "aclu",
+   "anthropic",
+   "scaleai",
+   "vercel",
+   "udio",
+   "stabilityai",
+   "togetherai",
+   "coreweave",
+   "nebius",
+   "tanium",
+   "bitwarden",
+   "expel",
+   "toast",
+   "sweetgreen",
+   "doordashusa",
+   "hellofresh",
+   "thrivemarket",
+   "thefarmersdog",
+   "tripadvisor",
+   "fender",
+   "carvana",
+   "peakdesign",
+   "backblaze",
+   "showpad",
+   "allego",
+   "accuweather",
+   "theweathercompany",
+   "flodesk",
+   "sproutsocial",
+   "emplifi",
+   "whalar",
+   "viralnation",
+   "twitch",
+   "rumble",
+   "redventures",
+   "bankrate",
+   "epirus",
+   "vardaspace",
+   "vast",
+   "ursamajor",
+   "cheddar",
+   "attn",
+   "insider",
+   "forbes",
+   "theverge",
+   "ruggable",
+   "quince",
+   "mejuri",
+   "tatcha",
+   "ilia",
+   "lattice",
+   "cultureamp",
+   "fleetio",
+   "samsara",
+   "motive",
+   "project44",
+   "fourkites",
+   "flexport",
+   "antora",
+   "sunnova",
+   "palmetto",
+   "truebill",
+   "understood",
+   "hovercraft",
+   "hugeinc",
+   "propublica",
+   "tactacam",
+   "manscaped",
+   "planetscale",
+   "dorsia",
+   "checkr",
+   "cybersheath",
+   "goldenpetbrands",
+   "kalshi",
+   "lindawernerassociates",
+   "radiclehealth",
+   "nisc",
+   "flexentialcorp",
+   "harnessinc",
+   "five9",
+   "axon",
+   "wheelhouse",
+   "connectwise",
+   "knowbe4",
+   "nextiva",
+   "offerup",
+   "guild",
+   "pingidentity",
+   "evolvevacationrental",
+   "kaseya",
+   "semafor",
+   "udacity",
+   "eab",
+   "2u",
+   "appian"
+  ],
+  "_greenhouse_example": "https://job-boards.greenhouse.io/playonsports/jobs/123 -> playonsports",
+  "lever": [
+   "outreach",
+   "theathletic",
+   "dailywire",
+   "zoox",
+   "lyrahealth",
+   "greenlight",
+   "wpromote",
+   "galepartners",
+   "instrument",
+   "rainfocus",
+   "skydance",
+   "charitywater",
+   "sierraclub",
+   "thetrevorproject",
+   "olo",
+   "goodeggs",
+   "gopuff",
+   "rover",
+   "sofarsounds",
+   "panopto",
+   "mindtickle",
+   "articulate",
+   "morningbrew",
+   "palantir",
+   "hermeus",
+   "15five",
+   "arcadia",
+   "ro",
+   "epoch-ai",
+   "rivieradininggroup",
+   "flowlife",
+   "90seconds",
+   "cirquedusoleil"
+  ],
+  "_lever_example": "https://jobs.lever.co/theathletic/abc -> theathletic",
+  "ashby": [
+   "clarify",
+   "deepgram",
+   "motherduck",
+   "posthog",
+   "vultr",
+   "linear",
+   "runway-ml",
+   "double",
+   "junipersquare",
+   "nen-creative",
+   "coram-ai",
+   "webflow",
+   "notion",
+   "ramp",
+   "plaid",
+   "snowflake",
+   "zapier",
+   "amplitude",
+   "skydio",
+   "whoop",
+   "strava",
+   "wistia",
+   "synthesia",
+   "runway",
+   "pika",
+   "elevenlabs",
+   "outschool",
+   "thinkific",
+   "patreon",
+   "substack",
+   "sleeper",
+   "teamworks",
+   "gamechanger",
+   "flosports",
+   "rothys",
+   "poshmark",
+   "jellyfish",
+   "vidmob",
+   "philo",
+   "openai",
+   "perplexity",
+   "cohere",
+   "harvey",
+   "sierra",
+   "replit",
+   "supabase",
+   "midjourney",
+   "suno",
+   "ideogram",
+   "cerebras",
+   "lambda",
+   "crusoe",
+   "lunar",
+   "snyk",
+   "1password",
+   "drata",
+   "vanta",
+   "secureframe",
+   "sonder",
+   "getyourguide",
+   "hopper",
+   "kayak",
+   "lucidlink",
+   "docebo",
+   "buffer",
+   "creatoriq",
+   "nerdwallet",
+   "lemonade",
+   "saronic",
+   "groundnews",
+   "tonal",
+   "classpass",
+   "mindbody",
+   "brooklinen",
+   "workhuman",
+   "betterup",
+   "flock",
+   "formenergy",
+   "helion",
+   "aurorasolar",
+   "span",
+   "0g",
+   "0x",
+   "1x",
+   "3y-health",
+   "42dot",
+   "829studios",
+   "8fleet-inc",
+   "9-mothers",
+   "ARQ",
+   "Abridge",
+   "Acorns",
+   "AeroVect",
+   "Alterra-Labs",
+   "Anori",
+   "Antares",
+   "Applied%20Compute",
+   "Ashby",
+   "Astro-Mechanica",
+   "Atolio",
+   "Aven",
+   "Ben",
+   "Blockworks",
+   "BranchInsurance",
+   "aarden",
+   "abby-care",
+   "absorblms",
+   "adaptive-innovations",
+   "addi",
+   "adexis",
+   "adjoe",
+   "adonis",
+   "affinity.co",
+   "agent",
+   "agentdynamics",
+   "agi-inc",
+   "agon",
+   "aiand",
+   "airbyte",
+   "airops",
+   "airwallex",
+   "alan",
+   "alaro",
+   "alembic",
+   "algo1",
+   "allarahealth",
+   "allen-control-systems",
+   "allocate",
+   "almedia",
+   "alpacahealth",
+   "alpha-design-ai-inc",
+   "alt",
+   "altimate",
+   "amber",
+   "ambiencehealthcare",
+   "ambient.ai",
+   "amenitiz",
+   "american-turbines",
+   "americanadvanced",
+   "amplify",
+   "ande",
+   "andercore",
+   "andromeda",
+   "ankar",
+   "annaautismcare",
+   "answerthis",
+   "anterior",
+   "antioch",
+   "antithesis",
+   "anvil-robotics",
+   "anvilcarbon",
+   "anyone-ai",
+   "anysignal",
+   "apex-technology-inc",
+   "apify",
+   "applied",
+   "appliedgeometry",
+   "april",
+   "aquark",
+   "arb-interactive",
+   "arca",
+   "arch.com",
+   "arclight-consulting",
+   "arcturus",
+   "arena",
+   "argon-ai",
+   "ariesglobal",
+   "armadin",
+   "arsenals",
+   "artemis",
+   "artie",
+   "artsy",
+   "aryahealth.ai",
+   "assembledhq",
+   "assorthealth",
+   "assured-health",
+   "astera",
+   "astra",
+   "astronomer",
+   "asymmetric.re",
+   "atalanta",
+   "atlas",
+   "atlys",
+   "atomic-invest",
+   "atticus",
+   "aufinity-group",
+   "augur",
+   "aureliussystems",
+   "austinsensing",
+   "autoscience",
+   "avalanchefusion",
+   "avra",
+   "away",
+   "axelera",
+   "axle-careers",
+   "axle-health",
+   "aztec-labs",
+   "basata",
+   "base-power",
+   "basecamp-research",
+   "baseten",
+   "basiccapital",
+   "beaconholdings",
+   "bedrock-robotics",
+   "bedrockocean",
+   "benchling",
+   "benepass",
+   "beyondsoft",
+   "bidgely-inc",
+   "binti",
+   "biobox",
+   "birdwood",
+   "bjakcareer",
+   "black-forest-labs",
+   "black-mountain-dynamics",
+   "blissway",
+   "blue-energy",
+   "boldgames",
+   "boltz",
+   "bondora",
+   "bonfireanalytics",
+   "bootloop",
+   "braintrust",
+   "bravehealth",
+   "breakmark",
+   "hedra",
+   "honeydew",
+   "slash-financial",
+   "circle",
+   "snowball",
+   "advanced-systems-group",
+   "socure",
+   "neighborly-software",
+   "kraken.com",
+   "runpod",
+   "rivet",
+   "ibotta",
+   "angi",
+   "mapbox",
+   "morningconsult",
+   "quorum"
+  ],
+  "_ashby_example": "https://jobs.ashbyhq.com/vultr/abc -> vultr",
+  "workday": [
+   {
+    "host": "ciena.wd5.myworkdayjobs.com",
+    "tenant": "ciena",
+    "site": "Careers",
+    "name": "Ciena"
+   },
+   {
+    "host": "modernatx.wd1.myworkdayjobs.com",
+    "tenant": "modernatx",
+    "site": "M_tx",
+    "name": "Moderna"
+   },
+   {
+    "host": "remitly.wd5.myworkdayjobs.com",
+    "tenant": "remitly",
+    "site": "Remitly_Careers",
+    "name": "Remitly"
+   },
+   {
+    "host": "zillow.wd5.myworkdayjobs.com",
+    "tenant": "zillow",
+    "site": "Zillow_Group_External",
+    "name": "Zillow"
+   },
+   {
+    "host": "ffive.wd5.myworkdayjobs.com",
+    "tenant": "ffive",
+    "site": "f5jobs",
+    "name": "F5"
+   },
+   {
+    "host": "prologis.wd5.myworkdayjobs.com",
+    "tenant": "prologis",
+    "site": "Prologis_External_Careers",
+    "name": "Prologis"
+   },
+   {
+    "host": "georgia.wd5.myworkdayjobs.com",
+    "tenant": "georgia",
+    "site": "TGC",
+    "name": "Technical College System of Georgia"
+   },
+   {
+    "host": "ministrybrands.wd1.myworkdayjobs.com",
+    "tenant": "ministrybrands",
+    "site": "Ministry_Brands",
+    "name": "Ministry Brands"
+   },
+   {
+    "host": "qtsdatacenters.wd5.myworkdayjobs.com",
+    "tenant": "qtsdatacenters",
+    "site": "QTS",
+    "name": "QTS Data Centers"
+   },
+   {
+    "host": "primerica.wd1.myworkdayjobs.com",
+    "tenant": "primerica",
+    "site": "PRI",
+    "name": "Primerica"
+   },
+   {
+    "host": "genpt.wd1.myworkdayjobs.com",
+    "tenant": "genpt",
+    "site": "Careers",
+    "name": "Genuine Parts (NAPA)"
+   },
+   {
+    "host": "relx.wd3.myworkdayjobs.com",
+    "tenant": "relx",
+    "site": "RiskSolutions",
+    "name": "LexisNexis Risk Solutions"
+   },
+   {
+    "host": "scripps.wd115.myworkdayjobs.com",
+    "tenant": "scripps",
+    "site": "Scripps_Careers",
+    "name": "E.W. Scripps"
+   },
+   {
+    "host": "umiami.wd1.myworkdayjobs.com",
+    "tenant": "umiami",
+    "site": "UMCareerStaff",
+    "name": "University of Miami"
+   },
+   {
+    "host": "coke.wd1.myworkdayjobs.com",
+    "tenant": "coke",
+    "site": "coca-cola-careers",
+    "name": "Coca-Cola"
+   },
+   {
+    "host": "homedepot.wd5.myworkdayjobs.com",
+    "tenant": "homedepot",
+    "site": "CareerDepot",
+    "name": "The Home Depot"
+   },
+   {
+    "host": "warnerbros.wd5.myworkdayjobs.com",
+    "tenant": "warnerbros",
+    "site": "global",
+    "name": "Warner Bros. Discovery"
+   },
+   {
+    "host": "disney.wd5.myworkdayjobs.com",
+    "tenant": "disney",
+    "site": "disneycareer",
+    "name": "Disney"
+   },
+   {
+    "host": "cox.wd1.myworkdayjobs.com",
+    "tenant": "cox",
+    "site": "Cox_External_Career_Site_1",
+    "name": "Cox Enterprises"
+   },
+   {
+    "host": "adobe.wd5.myworkdayjobs.com",
+    "tenant": "adobe",
+    "site": "external_experienced",
+    "name": "Adobe"
+   },
+   {
+    "host": "salesforce.wd12.myworkdayjobs.com",
+    "tenant": "salesforce",
+    "site": "External_Career_Site",
+    "name": "Salesforce"
+   },
+   {
+    "host": "nvidia.wd5.myworkdayjobs.com",
+    "tenant": "nvidia",
+    "site": "NVIDIAExternalCareerSite",
+    "name": "NVIDIA"
+   },
+   {
+    "host": "capitalone.wd12.myworkdayjobs.com",
+    "tenant": "capitalone",
+    "site": "Capital_One",
+    "name": "Capital One"
+   },
+   {
+    "host": "target.wd5.myworkdayjobs.com",
+    "tenant": "target",
+    "site": "targetcareers",
+    "name": "Target"
+   },
+   {
+    "host": "nike.wd1.myworkdayjobs.com",
+    "tenant": "nike",
+    "site": "nke",
+    "name": "NIKE"
+   },
+   {
+    "host": "pfizer.wd1.myworkdayjobs.com",
+    "tenant": "pfizer",
+    "site": "PfizerCareers",
+    "name": "Pfizer"
+   },
+   {
+    "host": "merck.wd5.myworkdayjobs.com",
+    "tenant": "msd",
+    "site": "SearchJobs",
+    "name": "Merck"
+   },
+   {
+    "host": "cvshealth.wd1.myworkdayjobs.com",
+    "tenant": "cvshealth",
+    "site": "CVS_Health_Careers",
+    "name": "CVS Health"
+   },
+   {
+    "host": "choa.wd12.myworkdayjobs.com",
+    "tenant": "choa",
+    "site": "externalcareers",
+    "name": "Children's Healthcare of Atlanta"
+   },
+   {
+    "host": "sony.wd1.myworkdayjobs.com",
+    "tenant": "sonyglobal",
+    "site": "SonyGlobalCareers",
+    "name": "Sony"
+   },
+   {
+    "host": "foxcorp.wd1.myworkdayjobs.com",
+    "tenant": "fox",
+    "site": "Domestic",
+    "name": "Fox"
+   },
+   {
+    "host": "nexstar.wd5.myworkdayjobs.com",
+    "tenant": "nexstar",
+    "site": "nexstar",
+    "name": "Nexstar"
+   },
+   {
+    "host": "mastercard.wd1.myworkdayjobs.com",
+    "tenant": "mastercard",
+    "site": "CorporateCareers",
+    "name": "Mastercard"
+   },
+   {
+    "host": "equifax.wd5.myworkdayjobs.com",
+    "tenant": "equifax",
+    "site": "External",
+    "name": "Equifax"
+   },
+   {
+    "host": "globalpayments.wd1.myworkdayjobs.com",
+    "tenant": "tsys",
+    "site": "TSYS",
+    "name": "Global Payments"
+   },
+   {
+    "host": "truist.wd1.myworkdayjobs.com",
+    "tenant": "truist",
+    "site": "Careers",
+    "name": "Truist"
+   },
+   {
+    "host": "bofa.wd1.myworkdayjobs.com",
+    "tenant": "ghr",
+    "site": "Lateral-US",
+    "name": "Bank of America"
+   },
+   {
+    "host": "wf.wd1.myworkdayjobs.com",
+    "tenant": "wf",
+    "site": "WellsFargoJobs",
+    "name": "Wells Fargo"
+   },
+   {
+    "host": "ncr.wd1.myworkdayjobs.com",
+    "tenant": "ncr",
+    "site": "ext_us",
+    "name": "NCR"
+   },
+   {
+    "host": "intel.wd1.myworkdayjobs.com",
+    "tenant": "intel",
+    "site": "External",
+    "name": "Intel"
+   },
+   {
+    "host": "hp.wd5.myworkdayjobs.com",
+    "tenant": "hp",
+    "site": "ExternalCareerSite",
+    "name": "HP"
+   },
+   {
+    "host": "hpe.wd5.myworkdayjobs.com",
+    "tenant": "hpe",
+    "site": "Jobsathpe",
+    "name": "Hewlett Packard Enterprise"
+   },
+   {
+    "host": "cisco.wd5.myworkdayjobs.com",
+    "tenant": "cisco",
+    "site": "Cisco_Careers",
+    "name": "Cisco"
+   },
+   {
+    "host": "medtronic.wd1.myworkdayjobs.com",
+    "tenant": "medtronic",
+    "site": "MedtronicCareers",
+    "name": "Medtronic"
+   },
+   {
+    "host": "bdx.wd1.myworkdayjobs.com",
+    "tenant": "bdx",
+    "site": "EXTERNAL_CAREER_SITE_USA",
+    "name": "BD"
+   },
+   {
+    "host": "abbott.wd5.myworkdayjobs.com",
+    "tenant": "abbott",
+    "site": "abbottcareers",
+    "name": "Abbott"
+   },
+   {
+    "host": "stryker.wd1.myworkdayjobs.com",
+    "tenant": "stryker",
+    "site": "StrykerCareers",
+    "name": "Stryker"
+   },
+   {
+    "host": "usaa.wd1.myworkdayjobs.com",
+    "tenant": "usaa",
+    "site": "USAAJOBSWD",
+    "name": "USAA"
+   },
+   {
+    "host": "fidelity.wd1.myworkdayjobs.com",
+    "tenant": "fmr",
+    "site": "FidelityCareers",
+    "name": "Fidelity"
+   },
+   {
+    "host": "vanguard.wd5.myworkdayjobs.com",
+    "tenant": "vanguard",
+    "site": "vanguard_external",
+    "name": "Vanguard"
+   },
+   {
+    "host": "blackrock.wd1.myworkdayjobs.com",
+    "tenant": "blackrock",
+    "site": "BlackRock_Professional",
+    "name": "Blackrock"
+   },
+   {
+    "host": "pwc.wd3.myworkdayjobs.com",
+    "tenant": "pwc",
+    "site": "Global_Experienced_Careers",
+    "name": "PWC"
+   },
+   {
+    "host": "accenture.wd103.myworkdayjobs.com",
+    "tenant": "accenture",
+    "site": "AccentureCareers",
+    "name": "Accenture"
+   },
+   {
+    "host": "boozallen.wd1.myworkdayjobs.com",
+    "tenant": "bah",
+    "site": "BAH_Jobs",
+    "name": "Booz Allen Hamilton"
+   },
+   {
+    "host": "leidos.wd5.myworkdayjobs.com",
+    "tenant": "leidos",
+    "site": "External",
+    "name": "Leidos"
+   },
+   {
+    "host": "caci.wd1.myworkdayjobs.com",
+    "tenant": "caci",
+    "site": "External",
+    "name": "CACI"
+   },
+   {
+    "host": "gdit.wd5.myworkdayjobs.com",
+    "tenant": "gdit",
+    "site": "External_Career_Site",
+    "name": "GDIT"
+   },
+   {
+    "host": "ngc.wd1.myworkdayjobs.com",
+    "tenant": "ngc",
+    "site": "Northrop_Grumman_External_Site",
+    "name": "Northrop Grumman"
+   },
+   {
+    "host": "rtx.wd5.myworkdayjobs.com",
+    "tenant": "globalhr",
+    "site": "REC_RTX_Ext_Gateway",
+    "name": "RTX"
+   },
+   {
+    "host": "boeing.wd1.myworkdayjobs.com",
+    "tenant": "boeing",
+    "site": "EXTERNAL_CAREERS",
+    "name": "Boeing"
+   },
+   {
+    "host": "redcross.wd1.myworkdayjobs.com",
+    "tenant": "americanredcross",
+    "site": "American_Red_Cross_Careers",
+    "name": "American Red Cross"
+   },
+   {
+    "host": "vanderbilt.wd1.myworkdayjobs.com",
+    "tenant": "vumc",
+    "site": "vumccareers",
+    "name": "Vanderbilt University Medical Center"
+   },
+   {
+    "host": "upenn.wd1.myworkdayjobs.com",
+    "tenant": "upenn",
+    "site": "careers-at-penn",
+    "name": "University of Pennsylvania"
+   },
+   {
+    "host": "georgetown.wd1.myworkdayjobs.com",
+    "tenant": "georgetown",
+    "site": "Georgetown_Admin_Careers",
+    "name": "Georgetown"
+   },
+   {
+    "host": "levi.wd5.myworkdayjobs.com",
+    "tenant": "levistraussandco",
+    "site": "External",
+    "name": "Levi Strauss"
+   },
+   {
+    "host": "gap.wd1.myworkdayjobs.com",
+    "tenant": "gapinc",
+    "site": "GAPINC",
+    "name": "Gap Inc."
+   },
+   {
+    "host": "expedia.wd108.myworkdayjobs.com",
+    "tenant": "expedia",
+    "site": "search",
+    "name": "Expedia"
+   },
+   {
+    "host": "mgmresorts.wd5.myworkdayjobs.com",
+    "tenant": "mgmresorts",
+    "site": "MGMCareers",
+    "name": "MGM Resorts"
+   },
+   {
+    "host": "assurant.wd1.myworkdayjobs.com",
+    "tenant": "assurant",
+    "site": "Assurant_Careers",
+    "name": "Assurant"
+   },
+   {
+    "host": "nyt.wd5.myworkdayjobs.com",
+    "tenant": "nytimes",
+    "site": "NYT",
+    "name": "The New York Times"
+   },
+   {
+    "host": "dowjones.wd1.myworkdayjobs.com",
+    "tenant": "dowjones",
+    "site": "Dow_Jones_Career",
+    "name": "Dow Jones"
+   },
+   {
+    "host": "thomsonreuters.wd5.myworkdayjobs.com",
+    "tenant": "thomsonreuters",
+    "site": "External_Career_Site",
+    "name": "Thomson Reuters"
+   },
+   {
+    "host": "gartner.wd5.myworkdayjobs.com",
+    "tenant": "gartner",
+    "site": "EXT",
+    "name": "Gartner"
+   },
+   {
+    "host": "jll.wd1.myworkdayjobs.com",
+    "tenant": "jll",
+    "site": "jllcareers",
+    "name": "JLL"
+   },
+   {
+    "host": "zoom.wd5.myworkdayjobs.com",
+    "tenant": "zoom",
+    "site": "Zoom",
+    "name": "ZOOM"
+   },
+   {
+    "host": "autodesk.wd1.myworkdayjobs.com",
+    "tenant": "autodesk",
+    "site": "Ext",
+    "name": "Autodesk"
+   },
+   {
+    "host": "workday.wd5.myworkdayjobs.com",
+    "tenant": "workday",
+    "site": "Workday",
+    "name": "Workday"
+   },
+   {
+    "host": "paypal.wd1.myworkdayjobs.com",
+    "tenant": "paypal",
+    "site": "jobs",
+    "name": "PayPal"
+   },
+   {
+    "host": "ebay.wd5.myworkdayjobs.com",
+    "tenant": "ebay",
+    "site": "apply",
+    "name": "eBay"
+   },
+   {
+    "host": "snapchat.wd1.myworkdayjobs.com",
+    "tenant": "snapchat",
+    "site": "snap",
+    "name": "Snap"
+   },
+   {
+    "host": "troweprice.wd5.myworkdayjobs.com",
+    "tenant": "troweprice",
+    "site": "TRowePrice",
+    "name": "T. Rowe Price"
+   },
+   {
+    "host": "allstate.wd5.myworkdayjobs.com",
+    "tenant": "allstate",
+    "site": "allstate_careers",
+    "name": "Allstate"
+   },
+   {
+    "host": "travelers.wd5.myworkdayjobs.com",
+    "tenant": "travelers",
+    "site": "External",
+    "name": "Travelers"
+   },
+   {
+    "host": "cigna.wd5.myworkdayjobs.com",
+    "tenant": "cigna",
+    "site": "cignacareers",
+    "name": "Cigna"
+   },
+   {
+    "host": "humana.wd5.myworkdayjobs.com",
+    "tenant": "humana",
+    "site": "Humana_External_Career_Site",
+    "name": "Humana"
+   },
+   {
+    "host": "elevancehealth.wd1.myworkdayjobs.com",
+    "tenant": "elevancehealth",
+    "site": "ANT",
+    "name": "Elevance Health"
+   },
+   {
+    "host": "centene.wd5.myworkdayjobs.com",
+    "tenant": "centene",
+    "site": "Centene_External",
+    "name": "Centene"
+   },
+   {
+    "host": "clevelandclinic.wd1.myworkdayjobs.com",
+    "tenant": "ccf",
+    "site": "ClevelandClinicCareers",
+    "name": "Cleveland Clinic"
+   },
+   {
+    "host": "generalmotors.wd5.myworkdayjobs.com",
+    "tenant": "generalmotors",
+    "site": "Careers_GM",
+    "name": "General Motors"
+   },
+   {
+    "host": "cat.wd5.myworkdayjobs.com",
+    "tenant": "cat",
+    "site": "CaterpillarCareers",
+    "name": "Caterpillar"
+   },
+   {
+    "host": "3m.wd1.myworkdayjobs.com",
+    "tenant": "3m",
+    "site": "Search",
+    "name": "3M"
+   },
+   {
+    "host": "att.wd1.myworkdayjobs.com",
+    "tenant": "att",
+    "site": "ATTGeneral",
+    "name": "AT&T"
+   },
+   {
+    "host": "verizon.wd12.myworkdayjobs.com",
+    "tenant": "verizon",
+    "site": "verizon-careers",
+    "name": "Verizon"
+   },
+   {
+    "host": "tmobile.wd1.myworkdayjobs.com",
+    "tenant": "tmobile",
+    "site": "External",
+    "name": "T-Mobile"
+   },
+   {
+    "host": "pg.wd5.myworkdayjobs.com",
+    "tenant": "pg",
+    "site": "1000",
+    "name": "Procter & Gamble"
+   },
+   {
+    "host": "mars.wd3.myworkdayjobs.com",
+    "tenant": "mars",
+    "site": "External",
+    "name": "MARS"
+   },
+   {
+    "host": "unilever.wd3.myworkdayjobs.com",
+    "tenant": "unilever",
+    "site": "Unilever_Experienced_Professionals",
+    "name": "Unilever"
+   },
+   {
+    "host": "pvh.wd1.myworkdayjobs.com",
+    "tenant": "pvh",
+    "site": "PVH_Careers",
+    "name": "PVH"
+   },
+   {
+    "host": "iheart.wd5.myworkdayjobs.com",
+    "tenant": "iheartmedia",
+    "site": "External_iHM",
+    "name": "iHeartMedia"
+   },
+   {
+    "host": "inspirebrands.wd5.myworkdayjobs.com",
+    "tenant": "inspirebrands",
+    "site": "InspireCareers",
+    "name": "Inspire Brands"
+   },
+   {
+    "host": "carters.wd1.myworkdayjobs.com",
+    "tenant": "carters",
+    "site": "CartersCareers",
+    "name": "Carter's"
+   },
+   {
+    "host": "stjude.wd1.myworkdayjobs.com",
+    "tenant": "stjude",
+    "site": "stjude",
+    "name": "St. Jude"
+   },
+   {
+    "host": "nclh.wd108.myworkdayjobs.com",
+    "tenant": "nclh",
+    "site": "NCL_Shoreside_Careers",
+    "name": "Norwegian Cruise Line"
+   },
+   {
+    "host": "washpost.wd5.myworkdayjobs.com",
+    "tenant": "washpost",
+    "site": "washingtonpostcareers",
+    "name": "The Washington Post"
+   },
+   {
+    "host": "washpost.wd5.myworkdayjobs.com",
+    "tenant": "washpost",
+    "site": "WashingtonPostCareersArc",
+    "name": "The Washington Post"
+   },
+   {
+    "host": "bloomberg.wd1.myworkdayjobs.com",
+    "tenant": "bloomberg",
+    "site": "Bloombergindustrygroup_External_Career_Site",
+    "name": "Bloomberg Industry Group"
+   },
+   {
+    "host": "adventhealth.wd12.myworkdayjobs.com",
+    "tenant": "adventhealth",
+    "site": "AH_External_Career_Site",
+    "name": "AdventHealth"
+   },
+   {
+    "host": "bannerhealth.wd108.myworkdayjobs.com",
+    "tenant": "bannerhealth",
+    "site": "Careers",
+    "name": "Banner Health"
+   },
+   {
+    "host": "invesco.wd1.myworkdayjobs.com",
+    "tenant": "invesco",
+    "site": "IVZ",
+    "name": "Invesco"
+   },
+   {
+    "host": "pultegroup.wd1.myworkdayjobs.com",
+    "tenant": "pultegroup",
+    "site": "PGI",
+    "name": "PulteGroup"
+   },
+   {
+    "host": "shawinc.wd1.myworkdayjobs.com",
+    "tenant": "shawinc",
+    "site": "External",
+    "name": "Shaw Industries"
+   },
+   {
+    "host": "fiserv.wd5.myworkdayjobs.com",
+    "tenant": "fiserv",
+    "site": "EXT",
+    "name": "Fiserv"
+   },
+   {
+    "host": "fis.wd5.myworkdayjobs.com",
+    "tenant": "fis",
+    "site": "SearchJobs",
+    "name": "FIS"
+   },
+   {
+    "host": "parsons.wd5.myworkdayjobs.com",
+    "tenant": "parsons",
+    "site": "Search",
+    "name": "Parsons"
+   },
+   {
+    "host": "usc.wd5.myworkdayjobs.com",
+    "tenant": "usc",
+    "site": "ExternalUSCCareers",
+    "name": "USC"
+   },
+   {
+    "host": "usc.wd5.myworkdayjobs.com",
+    "tenant": "usc",
+    "site": "ExternalKeckUSCCareers",
+    "name": "USC"
+   },
+   {
+    "host": "brown.wd5.myworkdayjobs.com",
+    "tenant": "brown",
+    "site": "staff-careers-brown",
+    "name": "Brown University"
+   },
+   {
+    "host": "clemson.wd12.myworkdayjobs.com",
+    "tenant": "clemson",
+    "site": "Clemson_Careers",
+    "name": "Clemson University"
+   },
+   {
+    "host": "fau.wd1.myworkdayjobs.com",
+    "tenant": "fau",
+    "site": "FAU",
+    "name": "Florida Atlantic University"
+   },
+   {
+    "host": "uchicago.wd5.myworkdayjobs.com",
+    "tenant": "uchicago",
+    "site": "External",
+    "name": "University of Chicago"
+   },
+   {
+    "host": "emerson.wd5.myworkdayjobs.com",
+    "tenant": "emerson",
+    "site": "Emerson_College_Staff",
+    "name": "Emerson College"
+   },
+   {
+    "host": "northeastern.wd1.myworkdayjobs.com",
+    "tenant": "northeastern",
+    "site": "careers",
+    "name": "Northeastern University"
+   },
+   {
+    "host": "northeastern.wd1.myworkdayjobs.com",
+    "tenant": "northeastern",
+    "site": "GBR_NULondonCareers",
+    "name": "Northeastern University"
+   },
+   {
+    "host": "rit.wd12.myworkdayjobs.com",
+    "tenant": "rit",
+    "site": "careers",
+    "name": "RIT"
+   },
+   {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_staff",
+    "name": "Liberty University"
+   },
+   {
+    "host": "gcu.wd1.myworkdayjobs.com",
+    "tenant": "gcu",
+    "site": "GCU",
+    "name": "Grand Canyon University"
+   },
+   {
+    "host": "gcu.wd1.myworkdayjobs.com",
+    "tenant": "gcu",
+    "site": "GCE",
+    "name": "Grand Canyon University"
+   },
+   {
+    "host": "wgu.wd5.myworkdayjobs.com",
+    "tenant": "wgu",
+    "site": "External",
+    "name": "WGU"
+   },
+   {
+    "host": "visa.wd5.myworkdayjobs.com",
+    "tenant": "visa",
+    "site": "Visa",
+    "name": "Visa"
+   },
+   {
+    "host": "usbank.wd1.myworkdayjobs.com",
+    "tenant": "usbank",
+    "site": "Elavon_Careers",
+    "name": "U.S. Bank"
+   },
+   {
+    "host": "usbank.wd1.myworkdayjobs.com",
+    "tenant": "usbank",
+    "site": "US_Bank_Careers",
+    "name": "U.S. Bank"
+   },
+   {
+    "host": "pnc.wd5.myworkdayjobs.com",
+    "tenant": "pnc",
+    "site": "External",
+    "name": "PNC"
+   },
+   {
+    "host": "keybank.wd5.myworkdayjobs.com",
+    "tenant": "keybank",
+    "site": "External_Career_Site",
+    "name": "KeyBank"
+   },
+   {
+    "host": "fifththird.wd5.myworkdayjobs.com",
+    "tenant": "fifththird",
+    "site": "53careers",
+    "name": "Fifth Third Bank"
+   },
+   {
+    "host": "huntington.wd12.myworkdayjobs.com",
+    "tenant": "huntington",
+    "site": "HNBcareers",
+    "name": "Huntington"
+   },
+   {
+    "host": "ally.wd1.myworkdayjobs.com",
+    "tenant": "ally",
+    "site": "Ally",
+    "name": "Ally"
+   },
+   {
+    "host": "nationwide.wd1.myworkdayjobs.com",
+    "tenant": "nationwide",
+    "site": "Nationwide_Career",
+    "name": "Nationwide"
+   },
+   {
+    "host": "geico.wd1.myworkdayjobs.com",
+    "tenant": "geico",
+    "site": "External",
+    "name": "GEICO"
+   },
+   {
+    "host": "prudential.wd3.myworkdayjobs.com",
+    "tenant": "prudential",
+    "site": "prudential",
+    "name": "Prudential"
+   },
+   {
+    "host": "northwesternmutual.wd5.myworkdayjobs.com",
+    "tenant": "northwesternmutual",
+    "site": "CORPORATE-CAREERS",
+    "name": "Northwestern Mutual"
+   },
+   {
+    "host": "umusic.wd5.myworkdayjobs.com",
+    "tenant": "umusic",
+    "site": "UMGUS",
+    "name": "Universal Music Group"
+   },
+   {
+    "host": "scholastic.wd5.myworkdayjobs.com",
+    "tenant": "scholastic",
+    "site": "External",
+    "name": "Scholastic"
+   },
+   {
+    "host": "meredith.wd5.myworkdayjobs.com",
+    "tenant": "meredith",
+    "site": "EXT",
+    "name": "Dotdash Meredith"
+   },
+   {
+    "host": "starz.wd5.myworkdayjobs.com",
+    "tenant": "starz",
+    "site": "Starz",
+    "name": "Starz"
+   },
+   {
+    "host": "nordstrom.wd501.myworkdayjobs.com",
+    "tenant": "nordstrom",
+    "site": "nordstrom_careers",
+    "name": "Nordstrom"
+   },
+   {
+    "host": "vfc.wd5.myworkdayjobs.com",
+    "tenant": "vfc",
+    "site": "vfc_careers",
+    "name": "VF Corporation"
+   },
+   {
+    "host": "vfc.wd5.myworkdayjobs.com",
+    "tenant": "vfc",
+    "site": "northface_careers",
+    "name": "VF Corporation"
+   },
+   {
+    "host": "vfc.wd5.myworkdayjobs.com",
+    "tenant": "vfc",
+    "site": "kipling_careers",
+    "name": "VF Corporation"
+   },
+   {
+    "host": "vfc.wd5.myworkdayjobs.com",
+    "tenant": "vfc",
+    "site": "eastpak_careers",
+    "name": "VF Corporation"
+   },
+   {
+    "host": "vfc.wd5.myworkdayjobs.com",
+    "tenant": "vfc",
+    "site": "jansport_careers",
+    "name": "VF Corporation"
+   },
+   {
+    "host": "tapestry.wd108.myworkdayjobs.com",
+    "tenant": "tapestry",
+    "site": "Tapestry_Careers",
+    "name": "Tapestry"
+   },
+   {
+    "host": "smucker.wd5.myworkdayjobs.com",
+    "tenant": "smucker",
+    "site": "US_External_Careers",
+    "name": "J.M. Smucker"
+   },
+   {
+    "host": "sanofi.wd3.myworkdayjobs.com",
+    "tenant": "sanofi",
+    "site": "SanofiCareers",
+    "name": "Sanofi"
+   },
+   {
+    "host": "gsk.wd5.myworkdayjobs.com",
+    "tenant": "gsk",
+    "site": "GSKCareers",
+    "name": "GSK"
+   },
+   {
+    "host": "astrazeneca.wd3.myworkdayjobs.com",
+    "tenant": "astrazeneca",
+    "site": "Careers",
+    "name": "Astrazeneca"
+   },
+   {
+    "host": "astrazeneca.wd3.myworkdayjobs.com",
+    "tenant": "astrazeneca",
+    "site": "Alexion",
+    "name": "Astrazeneca"
+   },
+   {
+    "host": "novartis.wd3.myworkdayjobs.com",
+    "tenant": "novartis",
+    "site": "Novartis_Careers",
+    "name": "Novartis"
+   },
+   {
+    "host": "bayer.wd103.myworkdayjobs.com",
+    "tenant": "bayer",
+    "site": "Bayer_External_Career_Site",
+    "name": "Bayer"
+   },
+   {
+    "host": "roche.wd3.myworkdayjobs.com",
+    "tenant": "roche",
+    "site": "roche-ext",
+    "name": "Roche"
+   },
+   {
+    "host": "roche.wd3.myworkdayjobs.com",
+    "tenant": "roche",
+    "site": "ROG-A2O-GENE",
+    "name": "Roche"
+   },
+   {
+    "host": "choicehotels.wd5.myworkdayjobs.com",
+    "tenant": "choicehotels",
+    "site": "External",
+    "name": "Choice Hotels"
+   },
+   {
+    "host": "micron.wd1.myworkdayjobs.com",
+    "tenant": "micron",
+    "site": "External",
+    "name": "Micron"
+   },
+   {
+    "host": "kla.wd1.myworkdayjobs.com",
+    "tenant": "kla",
+    "site": "UR",
+    "name": "KLA"
+   },
+   {
+    "host": "motorolasolutions.wd5.myworkdayjobs.com",
+    "tenant": "motorolasolutions",
+    "site": "Careers",
+    "name": "Motorola Solutions"
+   },
+   {
+    "host": "logitech.wd5.myworkdayjobs.com",
+    "tenant": "logitech",
+    "site": "Logitech",
+    "name": "Logitech"
+   },
+   {
+    "host": "manh.wd5.myworkdayjobs.com",
+    "tenant": "manh",
+    "site": "External",
+    "name": "Manhattan Associates"
+   },
+   {
+    "host": "hawks.wd1.myworkdayjobs.com",
+    "tenant": "hawks",
+    "site": "External",
+    "name": "Atlanta Hawks"
+   },
+   {
+    "host": "avid.wd5.myworkdayjobs.com",
+    "tenant": "avid",
+    "site": "AVID",
+    "name": "Avid"
+   },
+   {
+    "host": "intapp.wd1.myworkdayjobs.com",
+    "tenant": "intapp",
+    "site": "intapp",
+    "name": "Intapp"
+   },
+   {
+    "host": "kidsii.wd1.myworkdayjobs.com",
+    "tenant": "kidsii",
+    "site": "KidsII_Career_Site",
+    "name": "Kids2"
+   },
+   {
+    "host": "integritymarketing.wd1.myworkdayjobs.com",
+    "tenant": "integritymarketing",
+    "site": "Integrity",
+    "name": "Integrity"
+   },
+   {
+    "host": "cnoinc.wd5.myworkdayjobs.com",
+    "tenant": "cnoinc",
+    "site": "Careers",
+    "name": "CNO Financial"
+   },
+   {
+    "host": "memorialhealthcare.wd1.myworkdayjobs.com",
+    "tenant": "memorialhealthcare",
+    "site": "MHS_Careers",
+    "name": "Memorial Healthcare"
+   },
+   {
+    "host": "consertus.wd501.myworkdayjobs.com",
+    "tenant": "consertus",
+    "site": "consertuscareers",
+    "name": "Consertus"
+   },
+   {
+    "host": "huron.wd1.myworkdayjobs.com",
+    "tenant": "huron",
+    "site": "huroncareers",
+    "name": "Huron"
+   },
+   {
+    "host": "zaxbys.wd108.myworkdayjobs.com",
+    "tenant": "zaxbys",
+    "site": "Corporate_Careers",
+    "name": "Zaxbys"
+   },
+   {
+    "host": "rb.wd5.myworkdayjobs.com",
+    "tenant": "rb",
+    "site": "frs",
+    "name": "Federal Reserve"
+   },
+   {
+    "host": "raymondjames.wd1.myworkdayjobs.com",
+    "tenant": "raymondjames",
+    "site": "RaymondJamesCareers",
+    "name": "Raymond James"
+   },
+   {
+    "host": "jabil.wd5.myworkdayjobs.com",
+    "tenant": "jabil",
+    "site": "Jabil_Careers",
+    "name": "Jabil"
+   },
+   {
+    "host": "moffitt.wd108.myworkdayjobs.com",
+    "tenant": "moffitt",
+    "site": "Moffitt",
+    "name": "Moffitt Cancer Center"
+   },
+   {
+    "host": "qvc.wd5.myworkdayjobs.com",
+    "tenant": "qvc",
+    "site": "QRG",
+    "name": "QVC HSN"
+   },
+   {
+    "host": "honorhealth.wd12.myworkdayjobs.com",
+    "tenant": "honorhealth",
+    "site": "HonorHealth_careers",
+    "name": "HonorHealth"
+   },
+   {
+    "host": "sprouts.wd5.myworkdayjobs.com",
+    "tenant": "sprouts",
+    "site": "sprouts",
+    "name": "Sprouts"
+   },
+   {
+    "host": "bestwestern.wd1.myworkdayjobs.com",
+    "tenant": "bestwestern",
+    "site": "careers",
+    "name": "Best Western"
+   },
+   {
+    "host": "denverhealth.wd1.myworkdayjobs.com",
+    "tenant": "denverhealth",
+    "site": "DHHA-Main",
+    "name": "Denver Health"
+   },
+   {
+    "host": "davita.wd1.myworkdayjobs.com",
+    "tenant": "davita",
+    "site": "DKC_External",
+    "name": "DaVita"
+   },
+   {
+    "host": "nrel.wd5.myworkdayjobs.com",
+    "tenant": "nrel",
+    "site": "NLR",
+    "name": "NREL"
+   },
+   {
+    "host": "lennar.wd1.myworkdayjobs.com",
+    "tenant": "lennar",
+    "site": "Lennar_Jobs",
+    "name": "Lennar"
+   },
+   {
+    "host": "ryder.wd5.myworkdayjobs.com",
+    "tenant": "ryder",
+    "site": "RyderCareers",
+    "name": "Ryder"
+   },
+   {
+    "host": "carrier.wd5.myworkdayjobs.com",
+    "tenant": "carrier",
+    "site": "jobs",
+    "name": "Carrier"
+   },
+   {
+    "host": "icf.wd5.myworkdayjobs.com",
+    "tenant": "icf",
+    "site": "ICFExternal_Career_Site",
+    "name": "ICF"
+   },
+   {
+    "host": "guidehouse.wd1.myworkdayjobs.com",
+    "tenant": "guidehouse",
+    "site": "External",
+    "name": "Guidehouse"
+   },
+   {
+    "host": "ngs.wd1.myworkdayjobs.com",
+    "tenant": "ngs",
+    "site": "ngs_external_career_site",
+    "name": "National Geographic Society"
+   },
+   {
+    "host": "childrensnational.wd108.myworkdayjobs.com",
+    "tenant": "childrensnational",
+    "site": "CN_Careers",
+    "name": "Children's National"
+   },
+   {
+    "host": "nshe.wd1.myworkdayjobs.com",
+    "tenant": "nshe",
+    "site": "CSN-External",
+    "name": "Nevada System of Higher Education"
+   },
+   {
+    "host": "nshe.wd1.myworkdayjobs.com",
+    "tenant": "nshe",
+    "site": "NSU-external",
+    "name": "Nevada System of Higher Education"
+   }
+  ],
+  "_workday_example": "https://HOST/SITE/job/... -> host is the domain, tenant is its first word, site is the first path part",
+  "workday_searches": [
+   "video",
+   "videographer",
+   "producer",
+   "audio visual"
+  ],
+  "remotive_searches": [
+   "video editor",
+   "video producer",
+   "videographer"
+  ],
+  "adzuna": {
+   "_about": "Optional. Searches every employer near Hometown, which the boards above cannot. Needs a free key in ~/.config/job-leads/keys.json. Off until that file exists.",
+   "where": "Hometown, GA",
+   "distance_km": 55,
+   "searches": [
+    "video editor",
+    "videographer",
+    "video producer",
+    "multimedia producer",
+    "AV technician"
+   ]
+  },
+  "smartrecruiters": [
+   "canva",
+   "devotedhealth",
+   "sportradar",
+   "redbull",
+   "psav",
+   "sierraclub",
+   "kipp",
+   "uncommonschools",
+   "glean",
+   "shakeshack",
+   "wayfair",
+   "mindtickle",
+   "hootsuite",
+   "bytedance",
+   "lendingtree",
+   "palantir",
+   "equinox",
+   "justworks",
+   "ABOUTYOUGmbH",
+   "AECOM2",
+   "AFRY",
+   "AHRCNYC1",
+   "AbbVie",
+   "AbramsonLaborGroup",
+   "Accor",
+   "AccorCorpo",
+   "AccorHotel",
+   "AceliAfrica",
+   "AgileIT",
+   "AllianceAnimalHealth",
+   "AmaliTech",
+   "AmericanIronandMetal",
+   "AngloAmericanDeBeersGroup",
+   "ApexCleanEnergy",
+   "ApplaudoStudios",
+   "ApplusIDIADA1",
+   "AristaNetworks",
+   "AsburyCommunities",
+   "AspenSkiingCompany",
+   "Astucemedia",
+   "AubergeCollection",
+   "AugsburgUniversity-MinneapolisMN",
+   "Aumovio",
+   "Averna1",
+   "AveryDennison",
+   "AxelSpringerNewsMediaNational",
+   "Ayming",
+   "BEUMERGroup1",
+   "BHFT",
+   "Baresque",
+   "BermanAutoGroup",
+   "Bertelsmann-Jobs",
+   "Bet3651",
+   "Bosch-HomeComfort",
+   "BoschGroup",
+   "BoydGaming",
+   "BroadPointFederalInc",
+   "Cahoot",
+   "CaliforniaISO",
+   "CapTechConsulting",
+   "CapitalDevelopmentServices",
+   "USPhysicalTherapy2",
+   "UTAC",
+   "Vericast",
+   "VillageGreen1",
+   "VuoriInc",
+   "VusionGroupSA",
+   "WNSGlobalServices144",
+   "WaterManagement",
+   "Wavestone1",
+   "WeAreRosie",
+   "WesternDigital",
+   "WilshireAdvisorsLLC",
+   "Wise",
+   "WiserSolutions",
+   "Wix2",
+   "WorldWildlifeFundInc1",
+   "WynnResorts",
+   "XPPower2",
+   "abbvie",
+   "aboutyougmbh",
+   "acumatica",
+   "advancedmedicalsolutions1",
+   "aristanetworks",
+   "averydennison",
+   "boschgroup",
+   "westerndigital",
+   "wise",
+   "NBCUniversal3",
+   "ServiceNow"
+  ],
+  "remote_board_searches": [
+   "video editor",
+   "video producer",
+   "videographer",
+   "photographer",
+   "multimedia producer"
+  ],
+  "_added_2026_12_23": "Employers nationwide, each tested live that day. Names are the board names used in the careers links.",
+  "amazon_searches": [
+   "video producer",
+   "videographer",
+   "video editor",
+   "photographer",
+   "audio visual technician"
+  ],
+  "linkedin": {
+   "_about": "LinkedIn's public search, no account. LinkedIn's rules ask robots to stay out, so this is kept tiny (1 page an hour) and stops at the first refusal. Set on to false to switch it off.",
+   "on": true,
+   "per_round": 1,
+   "terms": ["video producer", "videographer", "video editor", "multimedia producer", "audio visual technician"],
+   "places": ["Atlanta, Georgia, United States", "remote", "Tampa, Florida, United States", "Denver, Colorado, United States", "Las Vegas, Nevada, United States", "Phoenix, Arizona, United States", "Washington, District of Columbia, United States", "West Palm Beach, Florida, United States", "New York, New York, United States", "San Francisco, California, United States"]
+  },
+  "direct_searches": [
+   "video",
+   "producer",
+   "photographer"
+  ],
+  "oracle": [
+   {
+    "host": "ejwl.fa.us2",
+    "site": "CX",
+    "name": "Marriott"
+   },
+   {
+    "host": "efet.fa.us2",
+    "site": "CX_1",
+    "name": "Hilton"
+   },
+   {
+    "host": "jpmc.fa",
+    "site": "CX_1",
+    "name": "JPMorgan Chase"
+   },
+   {
+    "host": "eeho.fa.us2",
+    "site": "CX_1",
+    "name": "Oracle"
+   },
+   {
+    "host": "ehxr.fa.us2",
+    "site": "City-of-Atlanta-Careers",
+    "name": "City of Atlanta"
+   },
+   {
+    "host": "edix.fa.us2",
+    "site": "CX_1",
+    "name": "Corsair"
+   },
+   {
+    "host": "ejrz.fa.us2",
+    "site": "CX_5001",
+    "name": "VITAS Healthcare"
+   },
+   {
+    "host": "fa-evlf-saasfaprod1.fa.ocs",
+    "site": "CX_1",
+    "name": "Hertz"
+   },
+   {
+    "host": "edmn.fa.us2",
+    "site": "CX_1",
+    "name": "Caesars Entertainment"
+   }
+  ],
+  "news_feeds": [
+   {
+    "kind": "rss",
+    "host": "careers.paramount.com",
+    "name": "Paramount"
+   },
+   {
+    "kind": "rss",
+    "host": "careers.aflac.com",
+    "name": "Aflac"
+   },
+   {
+    "kind": "rss",
+    "host": "jobs.colgate.com",
+    "name": "Colgate-Palmolive"
+   },
+   {
+    "kind": "rss",
+    "host": "careers.mohawkind.com",
+    "name": "Mohawk Industries"
+   },
+   {
+    "kind": "rss",
+    "host": "jobs.exxonmobil.com",
+    "name": "ExxonMobil"
+   },
+   {
+    "kind": "atom",
+    "host": "www.ugajobsearch.com",
+    "name": "University of Georgia",
+    "place": "Athens, Georgia"
+   },
+   {
+    "kind": "atom",
+    "host": "unc.peopleadmin.com",
+    "name": "UNC Chapel Hill",
+    "place": "Chapel Hill, NC"
+   },
+   {
+    "kind": "atom",
+    "host": "jobs.ncsu.edu",
+    "name": "NC State University",
+    "place": "Raleigh, NC"
+   },
+   {
+    "kind": "atom",
+    "host": "jobs.charlotte.edu",
+    "name": "UNC Charlotte",
+    "place": "Charlotte, NC"
+   },
+   {
+    "kind": "atom",
+    "host": "jobs.odu.edu",
+    "name": "Old Dominion University",
+    "place": "Norfolk, VA"
+   },
+   {
+    "kind": "atom",
+    "host": "jobs.cofc.edu",
+    "name": "College of Charleston",
+    "place": "Charleston, SC"
+   },
+   {
+    "kind": "atom",
+    "host": "uscjobs.sc.edu",
+    "name": "University of South Carolina",
+    "place": "Columbia, SC"
+   },
+   {
+    "kind": "atom",
+    "host": "www.sujobopps.com",
+    "name": "Syracuse University",
+    "place": "Syracuse, NY"
+   },
+   {
+    "kind": "atom",
+    "host": "jobs.colostate.edu",
+    "name": "Colorado State University",
+    "place": "Fort Collins, CO"
+   },
+   {
+    "kind": "atom",
+    "host": "spelman.peopleadmin.com",
+    "name": "Spelman College",
+    "place": "Atlanta, Georgia"
+   },
+   {
+    "kind": "atom",
+    "host": "morehouse.peopleadmin.com",
+    "name": "Morehouse College",
+    "place": "Atlanta, Georgia"
+   },
+   {
+    "kind": "atom",
+    "host": "jobs.wcu.edu",
+    "name": "Western Carolina University",
+    "place": "Cullowhee, NC"
+   },
+   {
+    "kind": "atom",
+    "host": "jobs.uncw.edu",
+    "name": "UNC Wilmington",
+    "place": "Wilmington, NC"
+   },
+   {
+    "kind": "rss",
+    "host": "jobs.newellbrands.com",
+    "name": "Newell Brands"
+   },
+   {
+    "kind": "rss",
+    "host": "careers.duke.edu",
+    "name": "Duke University"
+   },
+   {
+    "kind": "rss",
+    "host": "jobs.royalcaribbeangroup.com",
+    "name": "Royal Caribbean"
+   },
+   {
+    "kind": "rss",
+    "host": "careers.zimvie.com",
+    "name": "ZimVie"
+   },
+   {
+    "kind": "rss",
+    "host": "dycomind.jobs.hr.cloud.sap",
+    "name": "Dycom"
+   }
+  ],
+  "teamwork_searches": [
+   "video",
+   "producer",
+   "photographer"
+  ],
+  "fox_searches": [
+   "video",
+   "producer",
+   "editor"
+  ],
+  "small_boards": [
+   {
+    "kind": "nlx",
+    "slug": "everywhere",
+    "name": "National Labor Exchange"
+   },
+   {
+    "kind": "nlx",
+    "slug": "Georgia",
+    "name": "National Labor Exchange"
+   },
+   {
+    "kind": "nlx",
+    "slug": "Florida",
+    "name": "National Labor Exchange"
+   },
+   {
+    "kind": "nlx",
+    "slug": "Colorado",
+    "name": "National Labor Exchange"
+   },
+   {
+    "kind": "nlx",
+    "slug": "Nevada",
+    "name": "National Labor Exchange"
+   },
+   {
+    "kind": "nlx",
+    "slug": "Arizona",
+    "name": "National Labor Exchange"
+   },
+   {
+    "kind": "nlx",
+    "slug": "Washington, DC",
+    "name": "National Labor Exchange"
+   },
+   {
+    "kind": "nlx",
+    "slug": "New York",
+    "name": "National Labor Exchange"
+   },
+   {
+    "kind": "nlx",
+    "slug": "California",
+    "name": "National Labor Exchange"
+   },
+   {
+    "kind": "college",
+    "slug": "careers.insidehighered.com",
+    "name": "Inside Higher Ed"
+   },
+   {
+    "kind": "college",
+    "slug": "jobs.chronicle.com",
+    "name": "Chronicle of Higher Education"
+   },
+   {
+    "kind": "builtin",
+    "slug": "atlantic-media",
+    "name": "The Atlantic"
+   },
+   {
+    "kind": "journalism",
+    "slug": "journalismjobs",
+    "name": "JournalismJobs"
+   },
+   {
+    "kind": "workable",
+    "slug": "fieldwrk",
+    "name": "FieldWrk"
+   },
+   {
+    "kind": "rippling",
+    "slug": "get-engaged",
+    "name": "Get Engaged Media"
+   },
+   {
+    "kind": "rippling",
+    "slug": "bishop-mccann-llc",
+    "name": "Bishop-McCann"
+   },
+   {
+    "kind": "rippling",
+    "slug": "intersection",
+    "name": "Intersection Co."
+   },
+   {
+    "kind": "rippling",
+    "slug": "recom-careers",
+    "name": "Recom"
+   },
+   {
+    "kind": "rippling",
+    "slug": "icp-globalcareers",
+    "name": "ICP"
+   },
+   {
+    "kind": "bamboohr",
+    "slug": "truvani",
+    "name": "Truvani"
+   },
+   {
+    "kind": "bamboohr",
+    "slug": "meninblazers",
+    "name": "Men In Blazers"
+   },
+   {
+    "kind": "bamboohr",
+    "slug": "conquestplanning",
+    "name": "Conquest Planning"
+   }
+  ],
+  "sitemaps": [
+   {
+    "name": "Comcast",
+    "url": "https://jobs.comcast.com/sitemap.xml"
+   },
+   {
+    "name": "UPS",
+    "url": "https://www.jobs-ups.com/us/en/sitemap_index.xml"
+   },
+   {
+    "name": "Warner Bros. Discovery",
+    "url": "https://careers.wbd.com/global/en/sitemap_index.xml"
+   },
+   {
+    "name": "Southern Company",
+    "url": "https://southerncompany.jobs/sitemaps/index.xml"
+   },
+   {
+    "name": "Home Depot",
+    "url": "https://careers.homedepot.com/jobsitemap"
+   },
+   {
+    "name": "BCG",
+    "url": "https://careers.bcg.com/global/en/sitemap_index.xml"
+   },
+   {
+    "name": "HD Supply",
+    "url": "https://hdsupply.jobs/us/en/sitemap_index.xml"
+   },
+   {
+    "name": "American Cancer Society",
+    "url": "https://jobs.cancer.org/sitemap.xml"
+   },
+   {
+    "name": "Ford",
+    "url": "https://www.careers.ford.com/sitemap.xml"
+   },
+   {
+    "name": "AT&T",
+    "url": "https://www.att.jobs/sitemap.xml"
+   },
+   {
+    "name": "Capital One",
+    "url": "https://www.capitalonecareers.com/sitemap.xml"
+   },
+   {
+    "name": "Charter Spectrum",
+    "url": "https://jobs.spectrum.com/sitemap.xml"
+   },
+   {
+    "name": "MGM Resorts",
+    "url": "https://careers.mgmresorts.com/sitemap.xml"
+   },
+   {
+    "name": "Kaiser Permanente",
+    "url": "https://www.kaiserpermanentejobs.org/sitemap.xml"
+   },
+   {
+    "name": "Mayo Clinic",
+    "url": "https://jobs.mayoclinic.org/sitemap.xml"
+   },
+   {
+    "name": "Leidos",
+    "url": "https://careers.leidos.com/sitemap.xml"
+   },
+   {
+    "name": "Verizon",
+    "url": "https://mycareer.verizon.com/sitemap.xml"
+   },
+   {
+    "name": "Publix",
+    "url": "https://jobs.publix.com/sitemap.xml"
+   },
+   {
+    "name": "Disney",
+    "url": "https://www.disneycareers.com/sitemap.xml"
+   },
+   {
+    "name": "Intuit",
+    "url": "https://jobs.intuit.com/sitemap.xml"
+   },
+   {
+    "name": "Boeing",
+    "url": "https://jobs.boeing.com/sitemap.xml"
+   },
+   {
+    "name": "Republic Services",
+    "url": "https://jobs.republicservices.com/sitemap.xml"
+   },
+   {
+    "name": "Newmont",
+    "url": "https://jobs.newmont.com/sitemap.xml"
+   },
+   {
+    "name": "Cigna",
+    "url": "https://jobs.thecignagroup.com/us/en/sitemap_index.xml"
+   },
+   {
+    "name": "General Dynamics IT",
+    "url": "https://www.gdit.com/sitemap.xml"
+   },
+   {
+    "name": "Marriott",
+    "url": "https://careers.marriott.com/sitemap.xml"
+   },
+   {
+    "name": "Wells Fargo",
+    "url": "https://www.wellsfargojobs.com/sitemap.xml"
+   },
+   {
+    "name": "Children's Healthcare of Atlanta",
+    "url": "https://careers.choa.org/sitemap.xml"
+   },
+   {
+    "name": "Grady",
+    "url": "https://careers.gradyhealth.org/sitemap.xml"
+   },
+   {
+    "name": "Norfolk Southern",
+    "url": "https://jobs.nscorp.com/sitemap.xml"
+   },
+   {
+    "name": "Carnival",
+    "url": "https://jobs.carnival.com/sitemap.xml"
+   },
+   {
+    "name": "Lowe's",
+    "url": "https://talent.lowes.com/us/en/sitemap_index.xml"
+   },
+   {
+    "name": "Johns Hopkins",
+    "url": "https://jobs.hopkinsmedicine.org/sitemap.xml"
+   },
+   {
+    "name": "L'Oreal",
+    "url": "https://careers.loreal.com/sitemap.xml"
+   },
+   {
+    "name": "Chipotle",
+    "url": "https://jobs.chipotle.com/sitemap.xml"
+   }
+  ]
+ },
+ "never_learn": ["\\bit\\b", "support", "help ?desk", "service ?desk", "technical", "customer", "client", "account", "director", "manager", "nurse", "teacher"],
+  "_never_learn_about": "Title words Rickert may never add by himself, whatever the scouts bring back (learn.py). the user ruled out IT and help desk on 2026-12-20, and roles that manage people.",
+  "blocked_employers": [
+  "wellstar",
+  "=encore",
+  "encore global",
+  "encore event"
+ ],
+ "big_pay_only": {
+  "wsvn": 120000,
+  "sunbeam television": 120000
+ },
+ "_big_pay_only_about": "Employers worth it only for big money: a posting is dropped unless its published pay reaches this number. No published pay means dropped. WSVN and its owner Sunbeam (the user, 2026-12-23: 'forget it unless its big money'; 120000 is Claude's reading of that).",
+ "_blocked_employers_about": "Employers the user never wants. Any employer whose name contains one of these words is dropped everywhere: feeds, scouts and applications. A leading = means the whole name must match: '=encore' is the hotel AV company (the user, 2026-12-24), not Encore Electric."
+}

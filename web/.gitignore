@@ -1,0 +1,2 @@
+# Libraries for building the pages. Download them again with: npm ci
+node_modules/
