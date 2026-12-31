@@ -187,6 +187,43 @@ def save_resume(payload):
     return out
 
 
+def write_rules_md(profile, resume_text=""):
+    """Generates `~/.local/share/job-autopilot/rules.md` from the user's Setup Wizard profile and resume.
+
+    `hunt.py` requires `rules.md` before sending scouts out; generating it here ensures a fresh install
+    works out of the box without needing a Notion sync first.
+    """
+    WORK.mkdir(parents=True, exist_ok=True)
+    roles = ", ".join(profile.get("target_roles") or []) or "(not set)"
+    skips = ", ".join(profile.get("skip_words") or []) or "(none)"
+    where_bits = []
+    if profile.get("remote_ok"):
+        where_bits.append("US Remote")
+    if profile.get("local_ok") and profile.get("home_city"):
+        loc = f"{profile['home_city']}, {profile['home_state']}".strip(", ")
+        where_bits.append(f"Local / Hybrid ({loc})")
+    if profile.get("relocate_ok"):
+        cities = ", ".join(profile.get("relocate_cities") or []) or "open"
+        where_bits.append(f"Relocation ({cities})")
+    where = "; ".join(where_bits) or "Remote or local"
+    floor = int(profile.get("salary_floor") or 0)
+    lines = [
+        "# Job Hunt Rules & Profile",
+        "",
+        f"- **Candidate:** {profile.get('name') or 'Candidate'}",
+        f"- **Portfolio / LinkedIn:** {profile.get('portfolio_url') or '(none)'}",
+        f"- **Target roles:** {roles}",
+        f"- **Skip / avoid:** {skips}",
+        f"- **Minimum salary floor:** ${floor:,}/yr" if floor else "- **Minimum salary floor:** (none set)",
+        f"- **Locations:** {where}",
+    ]
+    if profile.get("notes"):
+        lines += ["", "## Additional preferences", profile["notes"]]
+    if resume_text.strip():
+        lines += ["", "## Resume summary / highlights", resume_text.strip()[:6000]]
+    (WORK / "rules.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def save_setup(payload):
     """Saves profile, job-hunt criteria, resume text, and AI provider settings via `POST /api/setup`."""
     if not isinstance(payload, dict):
@@ -246,6 +283,9 @@ def save_setup(payload):
         if isinstance(primary, dict):
             if profile["target_roles"]:
                 primary["titles"] = profile["target_roles"]
+                primary["title_any"] = [re.escape(t.lower()) for t in profile["target_roles"]]
+            if profile["skip_words"]:
+                primary["title_none"] = [re.escape(w.lower()) for w in profile["skip_words"]]
             if profile["salary_floor"]:
                 primary["floor"] = profile["salary_floor"]
         if profile["home_city"]:
@@ -255,6 +295,10 @@ def save_setup(payload):
                 local.append(f"{profile['home_city'].lower()}, {profile['home_state'].lower()}")
             locs["local"] = local
         CRITERIA_PATH.write_text(json.dumps(crit, indent=2) + "\n", encoding="utf-8")
+
+    # Always write rules.md so scouts can start immediately on a fresh install.
+    resume_txt = payload.get("resume_text") if isinstance(payload.get("resume_text"), str) else _resume_meta().get("text", "")
+    write_rules_md(profile, resume_txt)
 
     return get_state()
 

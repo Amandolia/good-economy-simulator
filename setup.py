@@ -14,6 +14,7 @@ import subprocess
 import sys
 
 import providers
+import setup_api
 
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "config.json"
@@ -117,7 +118,8 @@ def main():
         "tracker_url": cur.get("tracker_url", ""),
     }
     PROFILE.write_text(json.dumps(profile, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {PROFILE.name}.")
+    setup_api.write_rules_md(profile)
+    print(f"Saved {PROFILE.name} and rules.md.")
 
     print("\nAll set! Next steps:")
     print("  1. Start the retro desktop UI:   python3 status.py")

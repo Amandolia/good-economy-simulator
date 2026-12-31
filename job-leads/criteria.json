@@ -30,9 +30,7 @@
     "apac",
     "emea",
     "\\bvp\\b",
-    "motion",
     "animat",
-    "paid social",
     "ugc",
     "host\\b",
     "intern\\b",
@@ -63,7 +61,7 @@
     "product manager",
     "media buyer",
     "talent community",
-    "dedrone", "freelance", "\\btemp\\b", "temporary", "assignment", "booking", "\\bbooker\\b", "reporter", "journalist", "\\bdesk\\b", "web (?:content )?producer", "editorial", "writer", "technical editor", "graphics editor", "deals editor", "senior editor", "washington editor", "audience", "team lead", "vice president", "o(?:ph|p)thalmic", "nuclear", "\\bqa\\b", "\\bcnn\\b", "cbs mornings", "dateline", "noticias", "telemundo", "capitol hill", "crime stories", "\\btoday\\b", "sunday briefing"
+    "dedrone", "freelance", "\\btemp\\b", "temporary", "assignment", "booking", "\\bbooker\\b", "reporter", "journalist", "\\bdesk\\b", "web (?:content )?producer", "technical editor", "graphics editor", "deals editor", "washington editor", "audience", "team lead", "vice president", "o(?:ph|p)thalmic", "nuclear", "\\bqa\\b", "\\bcnn\\b", "cbs mornings", "dateline", "noticias", "telemundo", "capitol hill", "crime stories", "\\btoday\\b", "sunday briefing"
    ]
   },
   "av": {
