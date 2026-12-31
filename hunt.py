@@ -1536,6 +1536,8 @@ def receipt(employer):
 
 def find_doors(s):
     """Grunbeld finds the sign-up page for each job stopped by an account, a few at a time and each job twice at most."""
+    if door.from_note(door.waiting(s["jobs"], held)):        # free, and spares him the trip
+        save(s)
     todo = [j for j in door.waiting(s["jobs"], held) if not j.get("door") and j.get("door_tries", 0) < 2][:4]
     if not todo:
         return
@@ -1575,6 +1577,8 @@ def open_room(s):
     jobs = door.waiting(s["jobs"], held)
     if not jobs:
         return 0
+    if door.from_note(jobs):                                 # jobs blocked since Grunbeld's last look
+        save(s)
     jobs.sort(key=lambda j: (not j.get("door"), -float(j.get("score") or 0)))     # pages Grunbeld found first, then the best jobs
 
     def done(j):

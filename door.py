@@ -125,6 +125,27 @@ def note(jobs, got):
     return found
 
 
+def from_note(jobs):
+    """Take the sign-up page from the Skull Knight's own note when Grunbeld hasn't looked yet. Returns how many it filled in.
+
+    Why: a job blocked late in a round reached the room before Grunbeld's turn, so the room had no page to work with.
+    Nothing was filled in and no account was written down; Drew signed in by hand, his browser forgot that when it
+    closed, and the application stopped at the same sign-in again (2026-12-31).
+    Only a known site counts, because the note is an AI's text. Where the crew already has a working account, Grunbeld
+    looks instead: making a second one there would only be refused.
+    """
+    found = 0
+    for j in jobs:
+        if j.get("door"):
+            continue
+        links = [u.rstrip(".,;:)]'\"") for u in re.findall(r"https://[^\s<>\"]+", str(j.get("note") or ""))]
+        link = next((u for u in links if trusted(u, j["employer"])), "")
+        if link and accounts().get(page({**j, "door": link}), {}).get("state") != "made":
+            j.update(door=link, door_kind="new", door_steps="Let Otis fill this in: a sign-in you do by hand is forgotten when the room closes.")
+            found += 1
+    return found
+
+
 # ---------- the accounts the crew made ----------
 
 def accounts():

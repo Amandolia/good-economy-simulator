@@ -764,6 +764,16 @@ def doors(s):
     assert '"create": true' in door.filler(j, his) and "= ME" not in door.filler(j, his), "his details are filled in on a known site"
     assert not any(door.filler(x, his) for x in (dict(j, door_kind="signin"), dict(j, door="https://bowdoin.evil.example/"), {**j, "door": ""})), "and nowhere else"
     assert not door.ROOM.exists(), "the room cleans up after itself"
+    # A job blocked after Grunbeld's turn: the page comes from the note, but only on a known site.
+    late = dict(url="https://jobs.example/9", employer="Citigroup", title="Editor", note="Sign-in page https://citi.wd5.myworkdayjobs.com/en-US/2/job/x/apply/applyManually. It stayed empty.")
+    fake_site = dict(late, note="Sign in at https://myworkdayjobs.com.evil.example/x")
+    assert door.from_note([late, fake_site, dict(late, note="needs an account")]) == 1 and "door" not in fake_site, "only a known site is taken from a note"
+    assert late["door"].endswith("/applyManually") and '"create": true' in door.filler(late, his), "and the room can fill that page in"
+    assert door.from_note([late]) == 0, "a page already found stays"
+    known = {k: v for k, v in late.items() if not k.startswith("door")}
+    with mock.patch.object(door, "accounts", lambda: {door.page(late): {"state": "made"}}):
+        assert door.from_note([known]) == 0, "no second account where the crew has one"
+    door.keep({k: a for k, a in door.accounts().items() if k != door.page(late)})      # the tests below count the accounts
     # The crew's own passwords: strong, written down before use, the same one every time, and in a file only the user's account can read.
     assert str(door.VAULT).startswith(ROOM), "the self-test never touches the real account book"
     own = door.accounts()[door.page(j)]
