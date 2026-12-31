@@ -1055,10 +1055,19 @@ def turns(when=None):
 
 
 def due(s, who, everything=False):
-    """True when this scout has something to do now. `everything` sends a searching scout before his hour, but still once a day."""
+    """True when this scout has something to do now. `everything` sends a searching scout before his hour, but still once a day.
+
+    When the apply queue is empty (`not ready(s)`), searching scouts may take a second fresh-angle sweep 6+ hours
+    after their first run of the day so the Skull Knight doesn't sit idle all afternoon.
+    """
     last = s["last"].get(who, "")
     if who in SEARCHES:
-        return last[:10] != dt.date.today().isoformat() and (everything or dt.datetime.now().hour >= search_hour(who))
+        ran_today = last[:10] == dt.date.today().isoformat()
+        if not ran_today:
+            return everything or dt.datetime.now().hour >= search_hour(who)
+        if not ready(s) and last:
+            return dt.datetime.now().astimezone() - dt.datetime.fromisoformat(last) >= dt.timedelta(hours=6)
+        return False
     if not s["leads"].get(who):
         return False
     # Further apart when the allowance is tight, closer together when there is plenty left for the week.
@@ -1103,13 +1112,13 @@ def cards(s):
 def hand(s):
     """How many leads each scout would be dealt right now: 0 when it isn't time or there are too few to share.
 
-    A deal needs 4 leads each to be worth five trips. After 6 hours 1 each is enough, so nothing goes stale.
+    A deal runs as soon as there are 2 leads each (10 total) so fresh jobs don't sit idle. After 3 hours 1 each is enough.
     """
     each, last = min(12, len(cards(s)) // len(leaderboard.SCOUTS)), s["last"].get("deal", "")
     waited = dt.datetime.now().astimezone() - dt.datetime.fromisoformat(last) if last else dt.timedelta(days=1)
     if waited < dt.timedelta(hours=CFG["min_hours_between_mail_scouts"] / ease(s)):
         return 0
-    return each if each >= 4 or waited >= dt.timedelta(hours=6) else 0
+    return each if each >= 2 or waited >= dt.timedelta(hours=3) else 0
 
 
 def split(lines, names, each):
@@ -1169,7 +1178,17 @@ def scout(s, who, dealt=None):
         if left and who == "Griffith":
             spot = dt.date.today().toordinal() * 15 % len(left)
             task += " Look for video, producer, photo or AV openings at these companies by name with a web search: " + ", ".join((left + left)[spot:spot + 15]) + "."
-        task += " Use one plain search per title and place."     # `site:` searches return nothing here: four scouts found that out
+        # Rotate search angles so web scouts don't keep hitting the same stale top results every day.
+        today_dt = dt.datetime.now()
+        month_year = today_dt.strftime("%B %Y")
+        angles = (
+            f"Prioritize fresh postings from {month_year} on direct ATS boards (Greenhouse, Lever, Ashby, Workday, SmartRecruiters) using plain keywords plus the board name.",
+            f"Focus on in-house brand, tech, sports, healthcare, university and corporate creative teams hiring in {month_year}.",
+            f"Check production boards and creative staffing agencies (HiringCafe, Mandy, ProductionHUB, Staff Me Up, EntertainmentCareers, Creative Circle, Aquent, 24 Seven, Robert Half, Kimble Group) for fresh {month_year} openings.",
+            f"Search adjacent titles that often hide great fits: Content Creator, Brand Producer, Visual Storyteller, Post-Production Specialist, Senior Video Editor, Social Media Producer, and Live Event / Studio AV Technician ({month_year}).",
+        )
+        angle = angles[(today_dt.toordinal() + today_dt.hour // 6 + list(SEARCHES).index(who)) % len(angles)]
+        task += f" {angle} Use plain searches (no `site:` operator) and include date words like \"{month_year}\" or \"posted\" when generic searches return jobs already in the known list."
     if leads:
         task += "\n\nNew leads:\n" + "\n".join(leads)
         words = texts()

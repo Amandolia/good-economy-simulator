@@ -389,26 +389,31 @@ def from_workday(site, searches, crit):
     base = f"https://{site['host']}/wday/cxs/{site['tenant']}/{site['site']}"
     out, done = [], set()
     for term in searches:
-        body = {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": term}
-        for j in get_json(base + "/jobs", body).get("jobPostings", []):
-            path = j.get("externalPath")
-            if not path or path in done:
-                continue
-            done.add(path)
-            item = lead("wd", f"{site['tenant']}:{path.rsplit('_', 1)[-1]}", site["name"], j.get("title", ""),
-                        j.get("locationsText", ""), f"https://{site['host']}/{site['site']}{path}")
-            if "locations" in item["location"].lower():      # "2 Locations": can't judge yet
-                item["location"] += " georgia" if site["tenant"] == "georgia" else ""
-            if not worth_reading(item, crit):
-                continue
-            try:
-                info = once(base + path, lambda u: {k: v for k, v in get_json(u).get("jobPostingInfo", {}).items() if k in ("jobDescription", "startDate", "location")})
-                item["text"] = plain(info.get("jobDescription"))
-                item["posted"] = (info.get("startDate") or "")[:10]
-                item["location"] = info.get("location") or item["location"]
-            except Exception:
-                pass                                         # keep it without the description
-            out.append(item)
+        # Read up to 2 pages (40 results) per search term so large employers don't hide roles past #20.
+        for offset in (0, 20):
+            body = {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term}
+            postings = get_json(base + "/jobs", body).get("jobPostings", [])
+            for j in postings:
+                path = j.get("externalPath")
+                if not path or path in done:
+                    continue
+                done.add(path)
+                item = lead("wd", f"{site['tenant']}:{path.rsplit('_', 1)[-1]}", site["name"], j.get("title", ""),
+                            j.get("locationsText", ""), f"https://{site['host']}/{site['site']}{path}")
+                if "locations" in item["location"].lower():      # "2 Locations": can't judge yet
+                    item["location"] += " georgia" if site["tenant"] == "georgia" else ""
+                if not worth_reading(item, crit):
+                    continue
+                try:
+                    info = once(base + path, lambda u: {k: v for k, v in get_json(u).get("jobPostingInfo", {}).items() if k in ("jobDescription", "startDate", "location")})
+                    item["text"] = plain(info.get("jobDescription"))
+                    item["posted"] = (info.get("startDate") or "")[:10]
+                    item["location"] = info.get("location") or item["location"]
+                except Exception:
+                    pass                                         # keep it without the description
+                out.append(item)
+            if len(postings) < 20:
+                break
     return out
 
 
@@ -1081,11 +1086,48 @@ def from_journalism(site):
     return list(out.values())
 
 
-SHORT_TERMS = ("video", "producer", "photographer", "audio visual")   # for boards that search one phrase at a time
+def from_remoteok(site):
+    """RemoteOK public JSON feed: newest 100 remote jobs with full text and salary when posted."""
+    out = []
+    for j in get_json("https://remoteok.com/api")[1:]:
+        if not isinstance(j, dict) or not j.get("position"):
+            continue
+        low, high = j.get("salary_min") or 0, j.get("salary_max") or 0
+        pay = (int(low), int(high)) if low and high and 20000 <= high <= 400000 else None
+        where = "remote " + (j.get("location") or "")
+        out.append(lead("remoteok", str(j.get("id") or j.get("slug")), j.get("company") or "?", j["position"], where,
+                        j.get("apply_url") or j.get("url") or "", plain(j.get("description")), str(j.get("date") or "")[:10], pay))
+    return out
+
+
+def from_weworkremotely(site):
+    """We Work Remotely public RSS feed: newest 100 remote jobs with full text and region."""
+    root = ET.fromstring(get_page("https://weworkremotely.com/remote-jobs.rss").encode("utf-8", "replace"))
+    out = []
+    for item in root.iter("item"):
+        raw_title = (item.findtext("title") or "").strip()
+        company, sep, title = raw_title.partition(": ")
+        if not sep:
+            company, title = "?", raw_title
+        region = (item.findtext("region") or "").strip()
+        kind = (item.findtext("type") or "").strip()
+        url = (item.findtext("link") or "").strip()
+        try:
+            posted = parsedate_to_datetime(item.findtext("pubDate")).date().isoformat() if item.findtext("pubDate") else ""
+        except ValueError:
+            posted = ""
+        if title and url:
+            out.append(lead("wwr", url.rstrip("/").rsplit("/", 1)[-1], company, title, f"remote {region}".strip(),
+                            url, plain(item.findtext("description")), posted, None, kind))
+    return out
+
+
+SHORT_TERMS = ("video", "producer", "editor", "photographer", "multimedia", "audio visual")   # for boards that search one phrase at a time
 BOARDS = {"isolved": from_isolved, "myjobs": from_myjobs, "applicantstack": from_applicantstack, "csod": from_csod, "taleo": from_taleo_small, "pinpoint": from_pinpoint,
           "mcloud": from_mcloud, "own": from_own_page, "icims": from_icims, "pageup": from_pageup, "avature": from_avature, "careerplug": from_careerplug, "oneusg": from_oneusg, "ucal": from_oneusg, "jibe": from_jibe, "exacthire": from_exacthire, "ukg": from_ukg, "adp": from_adp, "paylocity": from_paylocity, "jobvite": from_jobvite, "neogov": from_neogov, "eightfold": from_eightfold,
           "pcsx": from_pcsx, "mercedes": from_mercedes, "apple": from_apple, "numbered": from_numbered,
-          "nlx": from_nlx, "college": from_college, "builtin": from_builtin, "journalism": from_journalism}
+          "nlx": from_nlx, "college": from_college, "builtin": from_builtin, "journalism": from_journalism,
+          "remoteok": from_remoteok, "weworkremotely": from_weworkremotely}
 
 
 def from_small_board(site, crit):

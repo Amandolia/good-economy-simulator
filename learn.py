@@ -436,8 +436,8 @@ def rest(s, ran, down, now):
             continue
         f = feeds.setdefault(name, {"fails": 0, "since": now.isoformat()})
         f["fails"], f["why"] = f["fails"] + 1, down[name][:80]
-        if "429" in down[name]:                              # "too many requests": back off at once, then twice as long each time
-            hours = min(168, 12 * 2 ** (f["fails"] - 1))
+        if "429" in down[name]:                              # "too many requests": back off at once, cap at 48h so LinkedIn doesn't stay dark all week
+            hours = min(48, 12 * 2 ** (f["fails"] - 1))
         else:                                                # a blip is normal, so the first two are free
             hours = {1: 0, 2: 0, 3: 6, 4: 24, 5: 72}.get(f["fails"], 168)
         f["until"] = (now + dt.timedelta(hours=hours)).isoformat() if hours else ""

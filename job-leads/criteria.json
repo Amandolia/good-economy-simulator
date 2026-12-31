@@ -18,7 +18,16 @@
     "\\bproducer\\b",
     "\\bdrone (?:pilot|operator|video|photo|cinema)",
     "uas pilot",
-    "media production"
+    "media production",
+    "content creator",
+    "visual storyteller",
+    "brand producer",
+    "social media producer",
+    "production coordinator",
+    "production specialist",
+    "colorist",
+    "video specialist",
+    "media specialist"
    ],
    "title_none": [
     "director",
@@ -30,7 +39,7 @@
     "apac",
     "emea",
     "\\bvp\\b",
-    "animat",
+    "^(?!.*video).*animat",
     "ugc",
     "host\\b",
     "intern\\b",
@@ -1970,6 +1979,11 @@
    "video",
    "videographer",
    "producer",
+   "editor",
+   "photographer",
+   "multimedia",
+   "content creator",
+   "post production",
    "audio visual"
   ],
   "remotive_searches": [
@@ -2086,7 +2100,10 @@
    "video producer",
    "videographer",
    "photographer",
-   "multimedia producer"
+   "multimedia producer",
+   "content creator",
+   "creative producer",
+   "post production"
   ],
   "_added_2026_12_23": "Employers nationwide, each tested live that day. Names are the board names used in the careers links.",
   "amazon_searches": [
@@ -2097,16 +2114,19 @@
    "audio visual technician"
   ],
   "linkedin": {
-   "_about": "LinkedIn's public search, no account. LinkedIn's rules ask robots to stay out, so this is kept tiny (1 page an hour) and stops at the first refusal. Set on to false to switch it off.",
+   "_about": "LinkedIn's public search, no account. LinkedIn's rules ask robots to stay out, so this is kept light (2 pages an hour) and stops at the first refusal. Set on to false to switch it off.",
    "on": true,
-   "per_round": 1,
-   "terms": ["video producer", "videographer", "video editor", "multimedia producer", "audio visual technician"],
+   "per_round": 2,
+   "terms": ["video producer", "videographer", "video editor", "multimedia producer", "content producer", "creative producer", "photographer", "audio visual technician"],
    "places": ["Atlanta, Georgia, United States", "remote", "Tampa, Florida, United States", "Denver, Colorado, United States", "Las Vegas, Nevada, United States", "Phoenix, Arizona, United States", "Washington, District of Columbia, United States", "West Palm Beach, Florida, United States", "New York, New York, United States", "San Francisco, California, United States"]
   },
   "direct_searches": [
    "video",
    "producer",
-   "photographer"
+   "editor",
+   "photographer",
+   "multimedia",
+   "audio visual"
   ],
   "oracle": [
    {
@@ -2288,7 +2308,9 @@
   "teamwork_searches": [
    "video",
    "producer",
-   "photographer"
+   "editor",
+   "photographer",
+   "content creator"
   ],
   "fox_searches": [
    "video",
@@ -2360,6 +2382,16 @@
     "kind": "journalism",
     "slug": "journalismjobs",
     "name": "JournalismJobs"
+   },
+   {
+    "kind": "remoteok",
+    "slug": "remoteok",
+    "name": "RemoteOK"
+   },
+   {
+    "kind": "weworkremotely",
+    "slug": "weworkremotely",
+    "name": "We Work Remotely"
    },
    {
     "kind": "workable",
